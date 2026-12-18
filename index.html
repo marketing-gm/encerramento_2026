@@ -1306,38 +1306,78 @@ html[data-art="ouro"] :is(#cap-tecnologia,#cap-reconhecimento) .lab-horizon{back
 .tx-top{text-align:center}
 .tx-top .eyebrow{margin:0 0 .7em}
 :is(#tech-auto,#tech-hub,#tecnologia) .h2{font-size:clamp(30px,4.3vw,82px)}
-/* piloto automático */
-.ta-body{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(20px,4vw,80px);width:min(1500px,92vw)}
-.ta-clock{position:relative;width:min(56vh,40vw);aspect-ratio:1}
+/* piloto automático: antes × agora, a empresa toda */
+.ta-body{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(18px,3.2vw,68px);width:min(1660px,94vw)}
+.ta-clock{position:relative;width:min(54vh,36vw);aspect-ratio:1}
 .ta-clock svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ta-core{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
-.ta-core strong{font:750 clamp(40px,5.2vw,100px)/.9 var(--display);letter-spacing:-.04em;color:#ffe4b2;text-shadow:0 0 40px #e3ac5155}
-.ta-core span{font:600 clamp(9px,.72vw,13px)/1.3 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:.8em}
+.ta-core{position:absolute;inset:0;pointer-events:none}
+.ta-core>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ta-core strong{font:750 clamp(40px,5.2vw,100px)/.9 var(--display);letter-spacing:-.04em;color:#ffe4b2;text-shadow:0 0 40px #e3ac5155;font-variant-numeric:tabular-nums}
+.ta-core .ta-core-b strong{font-size:clamp(38px,4.6vw,90px)}
+.ta-core span{font:600 clamp(9px,.72vw,13px)/1.3 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);margin-top:.8em;max-width:15em;text-align:center}
+.ta-core-b{visibility:hidden}
+.static .ta-core-a{display:none}
+.static .ta-core-b{visibility:visible}
 .ta-now{font:600 clamp(13px,1.05vw,20px)/1 var(--display);color:#fff1d7;letter-spacing:.06em;margin-top:.55em;font-variant-numeric:tabular-nums}
 .ta-face{fill:none;stroke:#d7b37930;stroke-width:1.2}
 .ta-tick{stroke:#d7b37966;stroke-width:1.2}
 .ta-tick.h{stroke:#e6c38acc;stroke-width:2.2}
 .ta-hl{fill:#e6c38a;font:600 15px var(--sans);letter-spacing:.06em;text-anchor:middle;dominant-baseline:middle}
-.ta-ring line{stroke:#e6c38a;stroke-width:1.5;stroke-linecap:round}
-.ta-ring.r0 line{stroke-width:1;opacity:.75}
+.ta-ring line{stroke:#e6c38a;stroke-width:1;stroke-linecap:round;opacity:.75}
+.ta-live .rg{fill:none;stroke:#f3c55a;stroke-width:1.6;stroke-dasharray:1.2 2.2;opacity:.7}
+.ta-live .sp{fill:#ffe1a0;opacity:0;filter:drop-shadow(0 0 8px #ffc14d)}
 .ta-trail{fill:none;stroke:#f3c55a;stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 6px #f3c55a)}
 .ta-hand line{stroke:#fff1d7;stroke-width:2.4;stroke-linecap:round;filter:drop-shadow(0 0 5px #f3c55a)}
 .ta-hand circle{fill:#ffe4b2;filter:drop-shadow(0 0 8px #ffc14d)}
 .ta-ev .d{fill:#ffd27a;filter:drop-shadow(0 0 7px #ffc14d)}
 .ta-ev .g{fill:#f3c55a33}
 .ta-ev .b{fill:#ffe1a0;opacity:0}
-.ta-list{list-style:none;margin:0;padding:0;display:grid;gap:clamp(2px,.45vh,6px);text-align:left}
-.ta-gh{font:650 clamp(9px,.72vw,13px)/1.2 var(--sans);letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin:clamp(4px,1.1vh,14px) 0 clamp(1px,.3vh,4px)}
-.ta-gh:first-child{margin-top:0}
-.ta-it{display:grid;grid-template-columns:clamp(88px,7.6vw,146px) minmax(0,1fr);align-items:baseline;gap:clamp(8px,1vw,18px);padding:clamp(3px,.5vh,6px) clamp(8px,.9vw,14px);border-left:2px solid #e6c38a66;background:linear-gradient(90deg,#1d1912b3,transparent 80%)}
-.ta-q{font:650 clamp(12px,.98vw,18px)/1.2 var(--display);color:#ffdb92;font-variant-numeric:tabular-nums}
-.ta-n{font:600 clamp(13px,.98vw,19px)/1.2 var(--sans);color:#fff1d7}
-.ta-n small{display:block;font:400 clamp(10.5px,.76vw,14.5px)/1.3 var(--sans);color:var(--mut);margin-top:1px}
-.ta-stats{display:flex;justify-content:center;align-items:baseline;gap:clamp(18px,4vw,72px);flex-wrap:wrap}
-.ta-st{display:flex;align-items:baseline;gap:.55em;color:var(--mut);font:500 clamp(12px,.98vw,18px)/1.3 var(--sans)}
+.ta-lists{display:grid;align-items:center}
+.motion .ta-lists>.ta-list{grid-area:1/1}
+.static .ta-lists{gap:4vh}
+.ta-list{list-style:none;margin:0;padding:0;display:grid;gap:clamp(3px,.6vh,8px);text-align:left}
+.ta-hd,.ta-it{display:grid;grid-template-columns:clamp(62px,5.4vw,104px) minmax(0,1fr) clamp(112px,10.4vw,200px) clamp(112px,11.4vw,220px);align-items:center;column-gap:clamp(8px,1vw,20px)}
+.ta-hd{font:650 clamp(10px,.8vw,15px)/1.2 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);padding:0 clamp(8px,.9vw,16px) clamp(2px,.5vh,8px)}
+.ta-hd span:first-child{grid-column:1/3}
+.ta-it{padding:clamp(5px,.8vh,11px) clamp(8px,.9vw,16px);border-left:2px solid #e6c38a66;background:linear-gradient(90deg,#1d1912b3,transparent 85%)}
+.ta-la .ta-it{min-height:clamp(40px,6.4vh,70px)}
+.ta-lb .ta-it{padding-block:clamp(9px,1.7vh,22px)}
+.ta-q{font:650 clamp(14px,1.2vw,23px)/1.1 var(--display);color:#ffdb92;font-variant-numeric:tabular-nums}
+.ta-q.is-sempre{font-size:clamp(11px,.86vw,16px);line-height:1.2}
+.ta-q .art-icon,.ta-q svg{display:block;width:clamp(22px,1.8vw,34px);height:auto;color:#ffd27a}
+.ta-n{font:600 clamp(15px,1.36vw,26px)/1.15 var(--sans);color:#fff1d7}
+.ta-n small,.ta-a small,.ta-g small{display:block;font:400 clamp(10.5px,.8vw,15px)/1.25 var(--sans);color:var(--mut);margin-top:.2em;letter-spacing:0;text-decoration:none}
+.ta-a{font:600 clamp(15px,1.36vw,26px)/1.1 var(--display);color:#c9b89b}
+.ta-a s{text-decoration-thickness:2px;text-decoration-color:#e07a5fcc}
+.ta-a small{color:var(--dim)}
+.ta-a.is-0{color:var(--dim)}
+.ta-g{font:650 clamp(15px,1.3vw,25px)/1.1 var(--display);color:#ffe4b2}
+.ta-g b{font-weight:inherit}
+.ta-g.is-auto b::before{content:'✓';color:#f3c55a;margin-right:.35em}
+.ta-stats{display:flex;justify-content:center;align-items:baseline;gap:clamp(12px,3vw,60px);flex-wrap:wrap}
+.ta-st{display:flex;align-items:baseline;gap:.5em;color:var(--mut);font:500 clamp(12px,.98vw,18px)/1.3 var(--sans)}
 .ta-st b{font:700 clamp(24px,2.3vw,44px)/1 var(--display);color:#ffe4b2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .static .ta-hand,.static .ta-now{display:none}
-@media (max-width:860px),(max-aspect-ratio:1/1){.ta-body{grid-template-columns:1fr;justify-items:center}.ta-clock{width:min(72vw,36vh)}}
+@media (max-width:860px),(max-aspect-ratio:1/1){
+  .ta-body{grid-template-columns:1fr;justify-items:center;gap:clamp(10px,2vh,24px)}
+  #tech-auto .layer{gap:10px}
+  .ta-clock{width:min(56vw,23vh)}
+  .ta-lists{width:100%}
+  .ta-hd,.ta-it{grid-template-columns:42px minmax(0,1fr) 72px 52px;column-gap:7px}
+  .ta-lb .ta-hd,.ta-lb .ta-it{grid-template-columns:26px minmax(0,1fr) 72px 78px}
+  .ta-g.is-auto b{font-size:0}
+  .ta-g.is-auto b::before{font-size:20px;margin:0}
+  .ta-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;width:100%}
+  .ta-st{flex-direction:column;align-items:center;gap:2px;text-align:center;line-height:1.2}
+  .ta-it{padding:4px 6px}
+  .ta-la .ta-it{min-height:0}
+  .ta-lb .ta-it{padding-block:8px}
+  .ta-n small,.ta-a small,.ta-g small{font-size:10px}
+  .ta-la .ta-n small{display:none}
+  .ta-hd{letter-spacing:.14em}
+  .ta-st{font-size:10.5px}
+  .ta-st b{font-size:20px}
+}
 /* tudo conversa com tudo */
 .th-stage{position:relative;height:min(60vh,40vw);aspect-ratio:1600/760}
 .th-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -1372,17 +1412,27 @@ html[data-art="ouro"] :is(#cap-tecnologia,#cap-reconhecimento) .lab-horizon{back
 @media (max-width:860px),(max-aspect-ratio:1/1){.ti-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ti-card{min-height:0}}
 /* 2027 */
 .t27-ano{font:750 clamp(110px,15vw,280px)/.9 var(--display);letter-spacing:-.05em;margin:0;background:linear-gradient(180deg,#fff1d7 0%,#f3c55a 55%,#b9852f 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 40px #e3ac5140)}
-.t27-line{position:relative;width:100vw;height:clamp(180px,28vh,300px);margin-top:clamp(6px,2vh,30px)}
-.t27-trilho{position:absolute;left:6vw;right:0;top:50%;height:2px;background:linear-gradient(90deg,#e6c38a00,#e6c38a 6%,#f3c55a 70%,#f3c55a00);box-shadow:0 0 14px #f3c55a88;transform-origin:left center}
-.t27-luz{position:absolute;left:6vw;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff1d7;box-shadow:0 0 22px 6px #f3c55a;opacity:0}
+.t27-line{position:relative;width:100vw;height:clamp(200px,30vh,320px);margin-top:clamp(6px,2vh,30px)}
+.t27-trilho{position:absolute;left:4vw;right:0;top:50%;height:2px;background:linear-gradient(90deg,#e6c38a00,#e6c38a 6%,#f3c55a 70%,#f3c55a00);box-shadow:0 0 14px #f3c55a88;transform-origin:left center}
+.t27-luz{position:absolute;left:4vw;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff1d7;box-shadow:0 0 22px 6px #f3c55a;opacity:0}
 #t27-list{list-style:none;margin:0;padding:0}
-.t27-it{position:absolute;top:50%;left:var(--x);width:clamp(170px,17vw,330px);translate:-50% 0}
+.t27-it{position:absolute;top:50%;left:var(--x);width:clamp(170px,22vw,400px);translate:-50% 0}
 .t27-it .dot{position:absolute;left:50%;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#ffe4b2;box-shadow:0 0 0 5px #e5a00026,0 0 18px #f3c55a}
-.t27-it p{position:absolute;left:0;right:0;margin:0;font:600 clamp(15px,1.4vw,27px)/1.22 var(--sans);color:#fff1d7;text-align:center;text-wrap:balance}
-.t27-it.up p{bottom:clamp(18px,3vh,34px)}
-.t27-it.dn p{top:clamp(18px,3vh,34px)}
+.t27-it p{position:absolute;left:0;right:0;margin:0;font:600 clamp(15px,1.5vw,29px)/1.2 var(--sans);color:#fff1d7;text-align:center;text-wrap:balance}
+.t27-it.up p{bottom:clamp(20px,3.2vh,36px)}
+.t27-it.dn p{top:clamp(20px,3.2vh,36px)}
 .t27-it.mais p{font-style:italic;font-weight:500;color:var(--goldl)}
 .t27-it.mais .dot{background:#0d0d10;border:2px dashed #f3c55a;box-shadow:0 0 14px #f3c55a88}
+@media (max-width:860px),(max-aspect-ratio:1/1){
+  .t27-ano{font-size:clamp(84px,26vw,160px)}
+  .t27-line{width:min(520px,84vw);height:auto;margin-top:clamp(14px,3vh,32px)}
+  .t27-trilho{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,#e6c38a00,#e6c38a 8%,#f3c55a 88%,#f3c55a00);transform:none !important}
+  .t27-luz{display:none}
+  #t27-list{display:grid;gap:clamp(14px,2.6vh,26px);padding:12px 0}
+  .t27-it{position:relative;top:auto;left:auto;width:auto;translate:none;padding-left:34px}
+  .t27-it .dot{left:8px;top:50%}
+  .t27-it p{position:static;text-align:left;font-size:clamp(17px,4.8vw,24px)}
+}
 .static .t27-luz{display:none}
 #reconhecimento .layer{gap:0}
 #reconhecimento .h2{margin-bottom:clamp(18px,4.4vh,50px)}
@@ -1905,9 +1955,15 @@ html[data-art="ouro"] :is(#cap-tecnologia,#cap-reconhecimento) .lab-horizon{back
     <div class="ta-body">
       <div class="ta-clock">
         <svg id="ta-svg" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
-        <div class="ta-core"><strong>24h</strong><span>rodando sozinho</span><b class="ta-now">00h00</b></div>
+        <div class="ta-core">
+          <div class="ta-core-a"><strong>24h</strong><span>rodando sozinho</span><b class="ta-now">00h00</b></div>
+          <div class="ta-core-b"><strong id="ta-total"></strong><span>por dia, de volta para o time</span></div>
+        </div>
       </div>
-      <ol class="ta-list" id="ta-list" aria-label="O que roda sozinho, horário de Brasília"></ol>
+      <div class="ta-lists">
+        <ol class="ta-list ta-la" id="ta-list" aria-label="Hora marcada: antes e agora (horário de Brasília)"></ol>
+        <ol class="ta-list ta-lb" id="ta-live" aria-label="Na hora: antes e agora"></ol>
+      </div>
     </div>
     <div class="ta-stats" id="ta-stats"></div>
   </div></div>
@@ -2556,11 +2612,12 @@ $('#tps').innerHTML=TEC.map(function(t){
 /* IV · avanço tecnológico: tudo vem de DADOS.tech2026 (kit/dados.js) */
 var T26 = (D.tech2026 && typeof D.tech2026==='object') ? D.tech2026 : {};
 function pad2(n){ n=Math.floor(n); return (n<10?'0':'')+n; }
-/* Um dia no piloto automático: relógio de 24h (0h no topo, sentido horário) */
-var TA={R:280, rings:[226,204,182,160]};
+/* Um dia no piloto automático: relógio de 24h (0h no topo, sentido horário), antes × agora */
+var TA={R:280, rings:[226], live:172, sparks:14};
 function taXY(h,r){ var a=h/24*Math.PI*2; return [r*Math.sin(a), -r*Math.cos(a)]; }
+function taHM(m){ m=Math.round(m); return Math.floor(m/60)+'h'+pad2(m%60); }
 (function(){
-  var P=Array.isArray(T26.piloto)?T26.piloto:[], SV=Array.isArray(T26.sempre)?T26.sempre:[];
+  var P=Array.isArray(T26.piloto)?T26.piloto:[], SV=Array.isArray(T26.sempre)?T26.sempre:[], NH=Array.isArray(T26.naHora)?T26.naHora:[];
   var svg=$('#ta-svg'); if(!svg || !(P.length||SV.length)) return;
   var R0=TA.R, h='', i, p1, p2;
   function f(n){ return (Math.round(n*10)/10); }
@@ -2574,17 +2631,30 @@ function taXY(h,r){ var a=h/24*Math.PI*2; return [r*Math.sin(a), -r*Math.cos(a)]
     for(var j=0;j<=n;j++){ var hh=de+j*cada/60; if(hh>=24) break; var a=taXY(hh,r-5), b=taXY(hh,r+5);
       g+='<line x1="'+f(a[0])+'" y1="'+f(a[1])+'" x2="'+f(b[0])+'" y2="'+f(b[1])+'"/>'; }
     h+=g+'</g>'; });
+  /* anel "na hora": pontos espalhados (ângulo de ouro), só ilustram que dispara a qualquer hora */
+  if(NH.length){ h+='<g class="ta-live"><circle class="rg" r="'+TA.live+'"/>';
+    for(i=0;i<TA.sparks;i++){ var q0=taXY((i*137.508/360*24)%24,TA.live); h+='<circle class="sp" cx="'+f(q0[0])+'" cy="'+f(q0[1])+'" r="5"/>'; }
+    h+='</g>'; }
   h+='<path class="ta-trail" d="M0 '+(-R0)+'A'+R0+' '+R0+' 0 1 1 0 '+R0+'A'+R0+' '+R0+' 0 1 1 0 '+(-R0)+'" pathLength="100" stroke-dasharray="100 100" stroke-dashoffset="0"/>';
-  P.forEach(function(e,k){ var q=taXY(+e.h||0,R0), g='<g class="ta-ev"><circle class="g" cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="16"/><circle class="d" cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="6"/>';
-    for(var j=0;j<8;j++) g+='<circle class="b" cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="'+(j%2?1.6:2.4)+'"/>';
-    h+=g+'</g>'; });
+  /* um ponto por horário (a "questão do dia" tem 6) */
+  P.forEach(function(e,k){ var hs=Array.isArray(e.hs)?e.hs:[+e.h||0];
+    hs.forEach(function(hh){ var q=taXY(+hh||0,R0), g='<g class="ta-ev" data-i="'+k+'" data-h="'+(+hh||0)+'"><circle class="g" cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="16"/><circle class="d" cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="6"/>';
+      for(var j=0;j<8;j++) g+='<circle class="b" cx="'+f(q[0])+'" cy="'+f(q[1])+'" r="'+(j%2?1.6:2.4)+'"/>';
+      h+=g+'</g>'; }); });
   h+='<g class="ta-hand"><line x1="0" y1="-150" x2="0" y2="'+(-(R0+12))+'"/><circle cy="'+(-R0)+'" r="6"/></g>';
   svg.innerHTML=h;
-  function it(e){ return '<li class="ta-it"><span class="ta-q">'+esc(e.quando||'')+'</span><span class="ta-n">'+esc(e.nome||'')+(e.det?'<small>'+esc(e.det)+'</small>':'')+'</span></li>'; }
-  $('#ta-list').innerHTML=(SV.length?'<li class="ta-gh">O dia todo</li>'+SV.map(it).join(''):'')+(P.length?'<li class="ta-gh">Hora marcada</li>'+P.map(it).join(''):'');
-  var st=[[T26.sincronizacoesDia,'~','sincronizações automáticas por dia no Jarvis'],[T26.rotinasJarvis,'','rotinas agendadas no Jarvis'],[T26.automacoesN8n,'','automações ativas no n8n']]
-    .filter(function(x){ return x[0]!=null; });
-  $('#ta-stats').innerHTML=st.map(function(x){ return '<div class="ta-st"><b>'+x[1]+'<span data-to="'+(+x[0])+'">'+fmt(+x[0])+'</span></b><span>'+esc(x[2])+'</span></div>'; }).join('');
+  function antes(e){ return e.antes ? '<span class="ta-a"><s>'+esc(e.antes)+'</s>'+(e.antesDet?'<small>'+esc(e.antesDet)+'</small>':'')+'</span>' : '<span class="ta-a is-0">—</span>'; }
+  function agora(e){ return e.agora ? '<span class="ta-g"><b>'+esc(e.agora)+'</b>'+(e.agoraDet?'<small>'+esc(e.agoraDet)+'</small>':'')+'</span>' : '<span class="ta-g is-auto"><b>automático</b></span>'; }
+  function it(e,q){ return '<li class="ta-it'+(e.min?' has-min':'')+'"><span class="ta-q'+(q?'':' is-sempre')+'">'+(q||esc(e.quando||''))+'</span><span class="ta-n">'+esc(e.nome||'')+(e.det?'<small>'+esc(e.det)+'</small>':'')+'</span>'+antes(e)+agora(e)+'</li>'; }
+  function hd(t){ return '<li class="ta-hd" aria-hidden="true"><span>'+t+'</span><span>antes</span><span>agora</span></li>'; }
+  $('#ta-list').innerHTML=hd('Hora marcada')+SV.map(function(e){ return it(e); }).join('')+P.map(function(e){ return it(e,esc(e.quando||'')); }).join('');
+  $('#ta-live').innerHTML=NH.length ? hd('Na hora')+NH.map(function(e){ return it(e,artIcon('Zap')); }).join('') : '';
+  /* total ≈ por dia: só a soma dos minutos que a diretoria estimou (campo min) */
+  var tot=0; P.concat(SV).forEach(function(e){ tot+=(+e.min||0); });
+  var tt=$('#ta-total'); tt.setAttribute('data-min',tot); tt.textContent=tot?'≈'+taHM(tot):'';
+  if(!tot) $('#tech-auto .ta-core-b').style.display='none';
+  var MT=Array.isArray(T26.metricas)?T26.metricas:[];
+  $('#ta-stats').innerHTML=MT.filter(function(x){ return x && x.v!=null; }).map(function(x){ return '<div class="ta-st"><b><span data-to="'+(+x.v)+'">'+fmt(+x.v)+'</span></b><span>'+esc(x.t||'')+'</span></div>'; }).join('');
 })();
 /* Tudo conversa com tudo: fontes em elipse ao redor do Jarvis */
 var TH={cx:800, cy:380, rx:655, ry:318};
@@ -2614,7 +2684,7 @@ var TH={cx:800, cy:380, rx:655, ry:318};
 /* 2027: linha do tempo que segue para a direita */
 (function(){
   var L=Array.isArray(T26.proximos)?T26.proximos:[], ol=$('#t27-list'); if(!ol || !L.length) return;
-  var n=L.length, x0=16, x1=n>1?82:50;
+  var n=L.length, x0=n>4?12:16, x1=n>1?(n>4?88:82):50;
   ol.innerHTML=L.map(function(t,i){ var x=n>1?x0+i*(x1-x0)/(n-1):50, mais=/muito mais|…|\.\.\.$/i.test(t);
     return '<li class="t27-it '+(i%2?'dn':'up')+(mais?' mais':'')+'" style="--x:'+x.toFixed(1)+'vw" data-x="'+x.toFixed(1)+'"><i class="dot" aria-hidden="true"></i><p>'+esc(t)+'</p></li>'; }).join('');
 })();
@@ -3958,10 +4028,13 @@ R.classList.remove('js-wait');
   tl.addLabel('projetos',1.15);
 })();
 
-/* IV · Um dia no piloto automático: o ponteiro dá a volta das 24h e cada rotina acende quando ele passa */
+/* IV · Um dia no piloto automático, em 3 passos:
+   1) o ponteiro dá a volta das 24h e cada rotina de hora marcada acende quando ele passa (antes × agora);
+   2) "na hora": o anel interno pisca e a lista troca para o que dispara sozinho;
+   3) a lista de hora marcada volta, o miolo soma o tempo devolvido (≈) e entram as métricas. */
 function autoFonte(){
   var c=$('#tech-auto .ta-clock'); if(!c) return null;
-  var rc=c.getBoundingClientRect(), its=$$('#tech-auto .ta-it').map(function(e){ return e.getBoundingClientRect(); });
+  var rc=c.getBoundingClientRect(), its=$$('#tech-auto .ta-la .ta-it').map(function(e){ return e.getBoundingClientRect(); });
   if(rc.width<4) return null;
   var x0=rc.left, y0=rc.top, x1=rc.right, y1=rc.bottom;
   its.forEach(function(r){ x0=Math.min(x0,r.left); y0=Math.min(y0,r.top); x1=Math.max(x1,r.right); y1=Math.max(y1,r.bottom); });
@@ -3969,49 +4042,84 @@ function autoFonte(){
   return { ret:{x:x0,y:y0,w:x1-x0,h:y1-y0}, desenha:function(o){
     o.save(); o.translate(-x0,-y0); o.strokeStyle='#fff'; o.fillStyle='#fff';
     o.lineWidth=26*u; o.beginPath(); o.arc(cx,cy,TA.R*u-6*u,0,6.283); o.stroke();
-    o.lineWidth=7*u; TA.rings.forEach(function(r){ o.beginPath(); o.arc(cx,cy,r*u,0,6.283); o.stroke(); });
+    o.lineWidth=7*u; TA.rings.concat([TA.live]).forEach(function(r){ o.beginPath(); o.arc(cx,cy,r*u,0,6.283); o.stroke(); });
     its.forEach(function(r){ o.fillRect(r.left,r.top+r.height*.2,r.width*.85,r.height*.6); });
     o.restore(); } };
 }
 (function(){
-  var s='#tech-auto', sec=$(s), its=$$(s+' .ta-it');
-  if(!sec) return; if(!its.length){ sec.style.display='none'; return; }
+  var s='#tech-auto', sec=$(s), rows=$$(s+' .ta-la .ta-it'), rowsB=$$(s+' .ta-lb .ta-it');
+  if(!sec) return; if(!rows.length){ sec.style.display='none'; return; }
   var P=Array.isArray(T26.piloto)?T26.piloto:[], SV=Array.isArray(T26.sempre)?T26.sempre:[];
   var tl=scene(s,{
-    poeiraEntrada:function(){ var e=$(s+' .ta-core strong'); return e?{el:e,texto:'24h'}:null; },
+    poeiraEntrada:function(){ var e=$(s+' .ta-core-a strong'); return e?{el:e,texto:'24h'}:null; },
     poeiraSaida:function(){ return autoFonte(); }
   });
   rise(tl,[$(s+' .eyebrow'),$(s+' .h2')],0,{s:.12,d:.55});
-  tl.fromTo(s+' .ta-core',{autoAlpha:0},{autoAlpha:1,duration:.5},0);
+  tl.fromTo(s+' .ta-core-a',{autoAlpha:0},{autoAlpha:1,duration:.5},0);
   tl.fromTo(s+' .ta-face-g',{autoAlpha:0,scale:.9,svgOrigin:'0 0'},{autoAlpha:1,scale:1,svgOrigin:'0 0',duration:.8,ease:'power3.out'},.2);
   tl.fromTo($$(s+' .ta-tick'),{opacity:0},{opacity:1,duration:.2,stagger:.004},.3);
-  rise(tl,$(s+' .ta-list'),.35,{d:.6,y:20,b:4});
-  var rows=its; /* ordem do DOM: primeiro os "o dia todo", depois os de hora marcada */
+  rise(tl,$(s+' .ta-la'),.35,{d:.6,y:20,b:4});
+  /* 1 · hora marcada: primeiro o anel do "o dia todo", depois o ponteiro */
   $$(s+' .ta-ring').forEach(function(g,k){ var t=1.0+k*.32;
-    tl.fromTo(g.querySelectorAll('line'),{opacity:0},{opacity:1,duration:.4,stagger:{amount:.55}},t);
-    if(rows[k]) tl.fromTo(rows[k],{opacity:.2},{opacity:1,duration:.4},t);
+    tl.fromTo(g.querySelectorAll('line'),{opacity:0},{opacity:.75,duration:.4,stagger:{amount:.55}},t);
+    if(rows[k]) tl.fromTo(rows[k],{opacity:.22},{opacity:1,duration:.4},t);
   });
-  var S0=2.55, SW=5.6, hand=$(s+' .ta-hand'), now=$(s+' .ta-now');
+  var S0=2.3, SW=5.6, hand=$(s+' .ta-hand'), now=$(s+' .ta-now');
   tl.fromTo(hand,{autoAlpha:0},{autoAlpha:1,duration:.3},S0-.3);
   tl.fromTo(hand,{rotation:0,svgOrigin:'0 0'},{rotation:360,svgOrigin:'0 0',duration:SW,ease:'none'},S0);
   tl.fromTo(s+' .ta-trail',{strokeDashoffset:100},{strokeDashoffset:0,duration:SW,ease:'none'},S0);
   var ck={h:0};
   tl.fromTo(ck,{h:0},{h:24,duration:SW,ease:'none',onUpdate:function(){ var m=Math.floor(ck.h*60+1e-6); now.textContent=m>=1440?'24h00':pad2(m/60)+'h'+pad2(m%60); }},S0);
   tl.fromTo(now,{autoAlpha:0},{autoAlpha:1,duration:.3},S0-.2);
-  var evs=$$(s+' .ta-ev');
-  P.forEach(function(e,i){ var g=evs[i]; if(!g) return; var t=S0+SW*(+e.h||0)/24;
+  var lit={};
+  $$(s+' .ta-ev').forEach(function(g,n){ var i=+g.getAttribute('data-i'), t=S0+SW*(+g.getAttribute('data-h')||0)/24;
     tl.fromTo(g.querySelector('.d'),{attr:{r:0}},{attr:{r:6},duration:.35,ease:'back.out(3)'},t);
     tl.fromTo(g.querySelector('.g'),{opacity:0,attr:{r:4}},{opacity:1,attr:{r:16},duration:.55,ease:'power2.out'},t);
-    $$('.b',g).forEach(function(b,j){ var a=j/8*6.283+i*.7, dd=24+(j%3)*10, x=+b.getAttribute('cx'), y=+b.getAttribute('cy');
+    $$('.b',g).forEach(function(b,j){ var a=j/8*6.283+n*.7, dd=24+(j%3)*10, x=+b.getAttribute('cx'), y=+b.getAttribute('cy');
       tl.set(b,{opacity:1},t);
       tl.to(b,{attr:{cx:x+Math.cos(a)*dd,cy:y+Math.sin(a)*dd},opacity:0,duration:.85,ease:'power2.out'},t+.01);
     });
-    var row=rows[SV.length+i]; if(row) tl.fromTo(row,{opacity:.2},{opacity:1,duration:.4},t);
+    var row=rows[SV.length+i]; if(row && !lit[i]){ lit[i]=1; tl.fromTo(row,{opacity:.22},{opacity:1,duration:.4},t); }
   });
-  var tS=S0+SW+.3;
+  var T1=S0+SW+.45;
+  tl.addLabel('relogio',T1);
+  /* 2 · na hora */
+  var T2=T1+.05, live=$(s+' .ta-live'), sps=$$(s+' .ta-live .sp'), T2e=T2+1.2;
+  fall(tl,$(s+' .ta-la'),T2,{d:.4,y:-14});
+  tl.to([hand,now],{autoAlpha:0,duration:.35},T2);
+  tl.to(s+' .ta-trail',{opacity:.3,duration:.5},T2);
+  tl.to(s+' .ta-ring',{opacity:.35,duration:.5},T2);
+  tl.to(s+' .ta-ev',{opacity:.35,duration:.5},T2);
+  if(live && rowsB.length){
+    tl.fromTo(live,{autoAlpha:0,scale:.82,svgOrigin:'0 0'},{autoAlpha:1,scale:1,svgOrigin:'0 0',duration:.7,ease:'back.out(1.6)'},T2+.1);
+    sps.forEach(function(c,i){ var t=T2+.55+i*.16;
+      tl.fromTo(c,{opacity:0,attr:{r:2}},{opacity:1,attr:{r:8},duration:.22,ease:'power2.out'},t);
+      tl.to(c,{opacity:.45,attr:{r:4},duration:.6,ease:'power2.in'},t+.22);
+    });
+    rise(tl,$(s+' .ta-lb'),T2+.35,{d:.5,y:20,b:4});
+    rise(tl,rowsB,T2+.45,{s:.22,d:.5,y:14,b:3});
+    T2e=Math.max(T2+.45+rowsB.length*.22+.7, T2+.55+sps.length*.16+.6);
+    tl.addLabel('nahora',T2e);
+  }
+  /* 3 · o tempo devolvido */
+  var T3=T2e+.05;
+  if(rowsB.length) fall(tl,$(s+' .ta-lb'),T3,{d:.4,y:-14});
+  tl.to(s+' .ta-la',{autoAlpha:1,y:0,filter:'blur(0px)',duration:.55,ease:'power3.out'},T3+.3);
+  if(live) tl.to(live,{opacity:.45,duration:.5},T3);
+  tl.to([s+' .ta-trail',s+' .ta-ring',s+' .ta-ev'],{opacity:1,duration:.5},T3+.2);
+  var mins=$$(s+' .ta-la .ta-it.has-min .ta-a');
+  tl.fromTo(mins,{color:'#c9b89b'},{color:'#ffd27a',duration:.35,stagger:.14},T3+.75);
+  var tot=$('#ta-total'), M=+(tot&&tot.getAttribute('data-min'))||0;
+  if(M){
+    tl.to(s+' .ta-core-a',{autoAlpha:0,duration:.35},T3+.6);
+    tl.fromTo(s+' .ta-core-b',{autoAlpha:0,scale:.9},{autoAlpha:1,scale:1,duration:.5,ease:'back.out(1.6)'},T3+.85);
+    var cm={m:0};
+    tl.fromTo(cm,{m:0},{m:M,duration:1.5,ease:'power2.out',onUpdate:function(){ tot.textContent='≈'+taHM(cm.m); }},T3+.9);
+  }
+  var tS=T3+1.9;
   rise(tl,$$(s+' .ta-st'),tS,{s:.15,d:.5,y:14,b:3});
   $$(s+' .ta-st span[data-to]').forEach(function(sp,i){ counter(tl,sp,+sp.getAttribute('data-to'),0,tS+.1+i*.15,1.1); });
-  tl.addLabel('auto',tS+1.6);
+  tl.addLabel('total',tS+1.7);
 })();
 
 /* IV · Tudo conversa com tudo: as fontes acendem e a luz converge para o Jarvis */

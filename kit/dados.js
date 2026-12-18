@@ -240,28 +240,41 @@ window.DADOS = {
   ],
   /* Capítulo IV · avanço tecnológico. Fonte: levantamento de 18/12/2026 no servidor do Jarvis
      (rotinas agendadas/cron, logs do atendimento do CPPEM Desk) e no n8n (automações ativas).
-     Horários em Brasília. Nada aqui é estimativa da apresentação: só o que foi medido. */
+     Horários em Brasília. Exceção: os tempos "antes" do slide do relógio são estimativas da diretoria (18/12/2026). */
   tech2026: {
-    /* SLIDE "Um dia no piloto automático": h = hora do dia (decimal) para o ponteiro; quando = texto exibido */
+    /* SLIDE "Um dia no piloto automático": antes × agora, a empresa toda.
+       h = hora do dia (decimal) do ponto no relógio; hs = vários horários (um ponto por envio);
+       antes = como era (estimativa da diretoria; null = sem número); antesDet = complemento;
+       min = minutos por dia que entram no total "≈ por dia" (só onde a diretoria deu número);
+       agora = texto da coluna "agora" (sem ele: "automático"). */
     piloto: [
-      { h: 1,     quando: "Dom · 01h00", nome: "Backup completo do banco", det: "todo domingo" },
-      { h: 8,     quando: "08h00", nome: "Vigia do financeiro", det: "contas a pagar do dia no WhatsApp · seg–sex" },
-      { h: 8.083, quando: "08h05", nome: "Vigia dos chips do WhatsApp", det: "Evolution · e alerta a cada 10 min" },
-      { h: 8.167, quando: "08h10", nome: "Saúde diária do Jarvis", det: "relatório no WhatsApp" },
-      { h: 8.25,  quando: "08h15", nome: "Vigia do n8n", det: "fluxos e funis, no Slack" },
-      { h: 18,    quando: "18h00", nome: "Agentes de IA nos grupos", det: "WhatsApp das 3 marcas · seg/qua/sex · repescagem 19h15" },
-      { h: 21.833, quando: "21h50", nome: "Relatório de ligações", det: "comercial, no Slack" }
+      { h: 8,      quando: "08h",   nome: "Contas a pagar no WhatsApp", det: "vigia do financeiro", antes: "≈30 min", min: 30 },
+      { h: 8,      quando: "08h",   nome: "Análise de anúncios com IA", det: "marketing", antes: "≈1h", min: 60 },
+      { h: 8.083,  quando: "08h05", nome: "Vigia Evolution", det: "de olho nos números do WhatsApp", antes: null },
+      { hs: [8, 10, 13, 15, 19, 21], quando: "08h–21h", nome: "Questão do dia no QG", det: "3 questões e gabaritos · 6 envios", antes: "≈15 min", antesDet: "por questão", min: 45 },
+      { h: 18,     quando: "18h",   nome: "Conteúdo nos grupos de alunos", det: "CPPEM · Colégio · Unicive", antes: "não existia", antesDet: "seria ≈1h/dia", min: 60 },
+      { h: 21.833, quando: "21h50", nome: "Controle de ligações", det: null, antes: "≈20 min", min: 20 },
+      { h: 22,     quando: "22h",   nome: "Saldo do BTG", det: null, antes: "≈5 min", min: 5 }
     ],
-    /* o dia todo (anéis do relógio); de/ate = janela em horas, cada = intervalo em minutos */
+    /* o dia todo (anel do relógio); de/ate = janela em horas, cada = intervalo em minutos.
+       Sem número de "antes": a diretoria não conseguiu estimar o tempo do fechamento em planilhas */
     sempre: [
-      { cada: 5,  de: 0, ate: 24, quando: "a cada 5 min", nome: "Vigia de queda do Jarvis", det: "24 horas por dia" },
-      { cada: 15, de: 0, ate: 24, quando: "a cada 15 min", nome: "Financeiro espelhado", det: "do Conta Azul" },
-      { cada: 30, de: 8, ate: 20, quando: "a cada 30 min", nome: "Ligações da central telefônica", det: "no Jarvis · 8h–20h" },
-      { cada: 60, de: 0, ate: 24, quando: "de hora em hora", nome: "Vendas da Guru", det: "sincronizadas" }
+      { cada: 15, de: 0, ate: 24, quando: "a cada 15 min", nome: "Conta Azul sempre atualizado", det: null, antes: "planilhas", antesDet: "no fechamento do mês" }
     ],
-    sincronizacoesDia: 215,   // ~215 sincronizações automáticas por dia só no Jarvis
-    rotinasJarvis: 21,        // rotinas agendadas no Jarvis
-    automacoesN8n: 39,        // automações ativas no n8n
+    /* na hora: sem horário, dispara quando acontece (anel interno do relógio) */
+    naHora: [
+      { nome: "Venda aprovada", det: "aviso + Conta Azul + boas-vindas", antes: "≈2 min", antesDet: "por venda no CA", agora: "≈2h a menos", agoraDet: "em dia de pico (55 vendas)" },
+      { nome: "Link de pagamento pelo chat", det: "Linkerido, no Slack", antes: "≈1min30", antesDet: "Guru → 2FA → Produtos → Ofertas → nova", agora: "1 frase", agoraDet: "no chat" },
+      { nome: "Lead do site → CRM", det: null, antes: null, agora: "na hora" },
+      { nome: "Carrinho abandonado → recuperação", det: null, antes: null, agora: "na hora" }
+    ],
+    /* rodapé do slide: medidos em 18/12/2026 */
+    metricas: [
+      { v: 31,  t: "automações em 6 setores" },
+      { v: 311, t: "leads do site → CRM em 30 dias" },
+      { v: 255, t: "vendas avisadas em 30 dias" },
+      { v: 79,  t: "vendas lançadas no Conta Azul desde 04/12" }
+    ],
     /* SLIDE "Tudo conversa com tudo": fontes que alimentam o Jarvis */
     integracoes: ["Conta Azul", "BTG Pactual", "Guru", "Meta Ads", "Instagram", "Google Ads", "Pixel X", "Central telefônica (ONVOX)", "Notion", "Slack", "WhatsApp"],
     paineis: ["Financeiro", "Marketing", "Comercial", "RH", "OKRs"],
@@ -272,8 +285,8 @@ window.DADOS = {
       { icone: "MessagesSquare", destaque: "3 marcas", unidade: "CPPEM · Colégio · Unicive", nome: "Agentes de IA nos grupos", det: "postam nos grupos de WhatsApp de cada marca" },
       { icone: "ChartNoAxesCombined", destaque: "Meta + Google", unidade: "Ads", nome: "Analistas de IA", det: "leem as campanhas de Meta Ads e Google Ads" }
     ],
-    /* SLIDE "2027": edite à vontade; o último item fica como gancho aberto */
-    proximos: ["Nosso próprio checkout", "Jarvis cada vez maior", "CRM melhor e mais facilidades para os vendedores", "e muito mais…"]
+    /* SLIDE "2027": a lista da diretoria (18/12/2026), nesta ordem */
+    proximos: ["Própria ferramenta de cobranças", "Checkout próprio", "Agentes de IA no atendimento", "CRM novo", "HUB de Marketing", "Mais praticidades pra vendedores"]
   },
   /* Capítulo V · Reconhecimento. Textos exatamente como enviados pela diretoria (18/12/2026).
      foto: caminho em kit/reconhecimento/ (null = monograma dourado com a inicial; para trocar, salve a foto lá e ponha o caminho)
