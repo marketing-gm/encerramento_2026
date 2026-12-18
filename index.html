@@ -742,7 +742,6 @@ html.motion,.motion body{overflow:hidden;height:100%}
 /* Práticas, liderança e valores, no mesmo percurso */
 .galt-reading{width:min(43vw,574px);right:max(4.8vw,20px)}
 .galt-card{padding:clamp(18px,2.55vw,37px);min-height:clamp(386px,59vh,515px)}
-.galt-card--praticas h3{font-size:clamp(27px,3.28vw,48px)}
 .galt-card>p{margin-top:11px}
 .galt-pair-head,.galt-pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(7px,1.45vw,21px)}
 .galt-pair-head{margin:13px 0 3px;color:var(--galt-accent);font:700 clamp(10px,.95vw,13px)/1.2 var(--sans)}
@@ -754,7 +753,6 @@ html.motion,.motion body{overflow:hidden;height:100%}
 @media(max-width:800px),(max-aspect-ratio:1/1){
   .galt-reading{right:5%;width:90%;gap:7px}
   .galt-card{min-height:clamp(310px,42svh,384px);padding:14px 15px}
-  .galt-card--praticas h3{font-size:clamp(23px,6.9vw,38px)}
   .galt-pair-head{font-size:10px;margin-top:11px}
   .galt-pair{font-size:clamp(10px,2.95vw,13px);line-height:1.2;padding:4px 0}
 }
@@ -772,12 +770,11 @@ html.motion,.motion body{overflow:hidden;height:100%}
   .galt-card{min-height:0;padding:10px 13px}
   .galt-pair{font-size:10.5px;padding:3px 0}
   .galt-pair-head{margin-top:6px}
-  .galt-card--praticas h3{font-size:25px}
 }
 
 /* Vale de Galt. A cor e o símbolo reforçam as duas escolhas. */
 .galt-reading{width:min(43vw,590px);gap:0}
-.galt-card--praticas,.galt-card--lideranca,.galt-card--valores{--galt-accent:#f1c277}
+.galt-card--conceito,.galt-card--lideranca,.galt-card--valores{--galt-accent:#f1c277}
 .galt-card{position:relative;isolation:isolate;overflow:hidden;border:1px solid #a9b9c938;border-top:2px solid #e8b66b;border-radius:12px;background:radial-gradient(ellipse at 74% -21%,#304052b2,transparent 52%),linear-gradient(155deg,#132237,#081726 72%);box-shadow:0 24px 60px #010510a0,inset 0 0 0 1px #0004;min-height:clamp(355px,56vh,495px)}
 .galt-card::before{content:"";position:absolute;z-index:-1;inset:0 0 48%;background:linear-gradient(156deg,#e8bd7642,#91accb33 50%,#a8763920);clip-path:polygon(45% 80%,57% 63%,64% 65%,73% 42%,79% 51%,87% 20%,93% 34%,100% 16%,100% 100%,45% 100%);opacity:.46;pointer-events:none}
 .galt-card h3{color:#ffefd2}
@@ -928,7 +925,6 @@ html[data-art="ouro"] #dicionario .dic-step[data-state="waiting"] :is(.dic-name,
 .galt-card h3{color:#fff1d9}
 .galt-card>p{color:var(--art-dim);margin-top:8px}
 .galt-card--lideranca h3{font-size:clamp(30px,3.45vw,54px)}
-.galt-card--praticas h3{font-size:clamp(25px,2.9vw,47px)}
 .galt-compare{position:relative;isolation:isolate;--split:clamp(8px,1.55vw,24px);padding:0;margin-top:clamp(10px,2.1vh,22px)}
 .galt-compare::before,.galt-compare::after{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:calc((100% - var(--split))/2);border-radius:clamp(10px,1.2vw,18px);pointer-events:none}
 .galt-compare::before{
@@ -1051,7 +1047,6 @@ html[data-art="ouro"] #fechamento .crest-glow,html[data-art="ouro"] #visao .cres
 @media(max-width:800px),(max-aspect-ratio:1/1){
   .galt-reading{width:91%;right:4.5%;transform:none}
   .galt-card{padding:13px 12px;min-height:clamp(282px,42svh,355px)}
-  .galt-card--praticas h3{font-size:clamp(22px,6.3vw,33px)}
   .galt-card--lideranca h3{font-size:clamp(26px,7.2vw,42px)}
   .galt-pair>span,.galt-pair>span:last-child{font-size:clamp(10px,2.85vw,13px);margin-inline:6px;padding-block:4px}
   .galt-pair-head>span,.galt-pair-head>span:last-child{padding:7px 6px;gap:5px}
@@ -1082,7 +1077,7 @@ html[data-art="ouro"] #fechamento .crest-glow,html[data-art="ouro"] #visao .cres
 html[data-art="ouro"] :is(.chapter .h1,.v-intro .h1,.galt-header .h1,.social-brand h3){letter-spacing:-.045em}
 html[data-art="ouro"] #vale-galt :is(.galt-card h3,.galt-value-tile h4){font-family:var(--sans);font-weight:750;letter-spacing:-.035em}
 html[data-art="ouro"] #vale-galt .galt-value-tile h4{font-size:clamp(15px,1.6vw,26px);line-height:1.14}
-html[data-art="ouro"] #vale-galt .galt-card--praticas h3{font-size:clamp(23px,2.45vw,38px);line-height:1.13}
+html[data-art="ouro"] #vale-galt .galt-card--conceito h3{font-size:clamp(25px,2.8vw,49px);line-height:1.12}
 html[data-art="ouro"] #vale-galt .galt-card--lideranca h3{font-size:clamp(25px,2.8vw,49px);line-height:1.12}
 @media(max-width:800px),(max-aspect-ratio:1/1){html[data-art="ouro"] #vale-galt .galt-value-tile h4{font-size:clamp(18px,5vw,24px)}}
 </style>
@@ -1236,29 +1231,19 @@ html[data-art] .social-card--ig .social-reach p{color:#f2e1ef}
   #herois .hr-trio .hr-emblem{width:1.15em;height:1.15em}
   #herois .hr-trio .dia{width:5px;height:5px}
 }
-/* Vale de Galt: pirâmide da ordem de prioridade */
-#vale-galt .galt-prio-stage{position:absolute;z-index:3;right:max(5vw,22px);top:clamp(70px,12vh,130px);bottom:clamp(30px,6vh,70px);width:min(46vw,640px);justify-content:center;display:flex;flex-direction:column;align-items:center;text-align:center;visibility:hidden}
-.pp-copy .eyebrow{margin:0 0 .5em}
-.pp-title{margin:0;font:800 clamp(30px,3.3vw,58px)/1.04 var(--display,var(--sans));letter-spacing:-.03em;color:#fff1d7}
-.pp-title em{font-style:normal;background:linear-gradient(180deg,#fff0c4,#e6c38a 55%,#b8903f);-webkit-background-clip:text;background-clip:text;color:transparent}
-.pp-lead{margin:.55em 0 0;font:400 clamp(14px,1.2vw,21px)/1.4 var(--sans);color:#d8d2c6}
-.pp-svg{display:block;width:auto;max-width:100%;height:min(48vh,440px);margin:clamp(10px,2.4vh,26px) 0 clamp(8px,1.8vh,20px);overflow:visible}
-.pp-shape{fill:url(#ppfill);stroke:#ead196;stroke-width:2.4;stroke-linejoin:round;filter:drop-shadow(0 0 9px #e9c57f88) drop-shadow(0 0 26px #e9c57f30)}
-.pp-ic{fill:none;stroke:#ead196;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.pp-t{text-anchor:middle;font:800 25px var(--sans);letter-spacing:.02em;fill:#fff8ea}
-.pp-s{text-anchor:middle;font:500 13px var(--sans);fill:#d9d1c2}
-.pp-tier[data-n="1"] .pp-t{font-size:21px}
-.pp-tier[data-n="1"] .pp-s{font-size:11.5px}
-.pp-num circle{fill:#0d0d10;stroke:#b8976066;stroke-width:1.5}
-.pp-num text{text-anchor:middle;font:700 18px var(--sans);fill:#ead196}
-.pp-pill{margin:0;padding:.85em 1.5em;border:1px solid #e6c38a55;border-radius:999px;background:#15130f;font:700 clamp(13px,1.08vw,18px)/1.3 var(--sans);color:#f7e2b4;box-shadow:0 0 30px #e6c38a14}
-.static #vale-galt .galt-prio-stage{position:relative;inset:auto;transform:none;visibility:visible;width:min(640px,90vw);margin:0 auto 6vh}
+/* Vale de Galt: o conceito (texto em GALT_CONCEITO) + trabalhadores em poeira de ouro (galtObra) */
+.galt-card--conceito{display:flex;flex-direction:column}
+.galt-conceito{display:grid;gap:.6em;margin:clamp(10px,1.8vh,20px) 0 0}
+.galt-conceito p{margin:0;max-width:54ch;color:var(--art-dim,#cbdbea);font:400 clamp(14px,1.2vw,20px)/1.5 var(--sans)}
+.galt-conceito p:last-child{color:#f4e6cb}
+.galt-obra{position:relative;flex:1 1 auto;min-height:clamp(230px,41vh,470px);margin-top:clamp(6px,1.2vh,14px)}
+.galt-obra::before{content:"";position:absolute;left:8%;right:8%;bottom:4%;height:40%;background:radial-gradient(ellipse at 50% 100%,#e2b56a1c,transparent 70%);pointer-events:none}
+.galt-poeira{position:absolute;inset:-18px;width:calc(100% + 36px);height:calc(100% + 36px);display:block;pointer-events:none}
+.static #vale-galt .galt-obra{min-height:300px}
 @media(max-width:800px),(max-aspect-ratio:1/1){
-  #vale-galt .galt-prio-stage{left:5%;right:5%;width:auto;top:auto;bottom:clamp(26px,5vh,60px);transform:none}
-  .pp-title{font-size:clamp(25px,7.4vw,40px)}
-  #vale-galt .galt-prio-stage{top:auto}
-  .pp-svg{height:auto;width:100%;max-height:36svh}
-  .pp-pill{font-size:12px;padding:.7em 1.1em}
+  .galt-conceito{gap:.4em;margin-top:8px}
+  .galt-conceito p{font-size:clamp(12px,3.4vw,15px);line-height:1.42}
+  .galt-obra{min-height:clamp(140px,22svh,230px)}
 }
 /* liderança: sem a linha de prioridade, os quadros crescem para ocupar o card */
 @media (min-width:801px) and (min-aspect-ratio:1/1){
@@ -1782,13 +1767,10 @@ html[data-art="ouro"] :is(#cap-tecnologia,#cap-reconhecimento) .lab-horizon{back
     </header>
     <div class="galt-reading">
       <div class="galt-cards">
-        <article class="galt-card galt-card--praticas" aria-labelledby="galt-praticas">
-          <h3 id="galt-praticas" class="art-title-row"><span class="art-heading-mark" aria-hidden="true"><span class="art-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-footprints" aria-hidden="true" focusable="false"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"></path><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"></path><path d="M16 17h4"></path><path d="M4 13h4"></path></svg></span></span><span>Como agimos no dia a dia</span></h3>
-          <p>Decisões e atitudes que mostram nossa cultura no trabalho.</p>
-          <div class="galt-compare">
-            <div class="galt-pair-head" aria-hidden="true"><span><span class="art-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-compass" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"></path></svg></span>Como agimos</span><span><span class="art-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-shield-off" aria-hidden="true" focusable="false"><path d="m2 2 20 20"></path><path d="M5 5a1 1 0 0 0-1 1v7c0 5 3.5 7.5 7.67 8.94a1 1 0 0 0 .67.01c2.35-.82 4.48-1.97 5.9-3.71"></path><path d="M9.309 3.652A12.252 12.252 0 0 0 11.24 2.28a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1v7a9.784 9.784 0 0 1-.08 1.264"></path></svg></span>O que evitamos</span></div>
-            <ul class="galt-pairs" id="galt-practice-rows" aria-label="Práticas da cultura"></ul>
-          </div>
+        <article class="galt-card galt-card--conceito" aria-labelledby="galt-conceito-t">
+          <h3 id="galt-conceito-t" class="art-title-row"><span class="art-heading-mark" aria-hidden="true"><span class="art-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"></path><path d="m18 15 4-4"></path><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"></path></svg></span></span><span id="galt-conceito-titulo"></span></h3>
+          <div class="galt-conceito" id="galt-conceito-texto"></div>
+          <div class="galt-obra" aria-hidden="true"><canvas class="galt-poeira" id="galt-poeira"></canvas></div>
         </article>
         <article class="galt-card galt-card--lideranca" aria-labelledby="galt-lideranca">
           <h3 id="galt-lideranca" class="art-title-row"><span class="art-heading-mark" aria-hidden="true"><span class="art-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-scale" aria-hidden="true" focusable="false"><path d="M12 3v18"></path><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"></path><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"></path><path d="M7 21h10"></path></svg></span></span><span>Aristocratas ou oligarcas?</span></h3>
@@ -1800,11 +1782,6 @@ html[data-art="ouro"] :is(#cap-tecnologia,#cap-reconhecimento) .lab-horizon{back
           
         </article>
       </div>
-    </div>
-    <div class="galt-prio-stage">
-      <div class="pp-copy"><p class="eyebrow">Nosso modelo de pensamento</p><h3 class="pp-title">Uma ordem de <em>prioridades</em></h3><p class="pp-lead">Toda decisão começa olhando para o todo.</p></div>
-      <svg class="pp-svg" viewBox="-30 0 660 500" role="img" aria-label="Pirâmide de prioridades: 1 Empresa, 2 Clientes, 3 Nós"><defs><linearGradient id="ppfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c4b2c"/><stop offset="1" stop-color="#17140f"/></linearGradient></defs><g class="pp-tier" data-n="1"><polygon class="pp-shape" points="300,10 390.625,160 209.375,160"/><g class="pp-ic" transform="translate(288 62)"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/></g><text class="pp-t" x="300" y="118">EMPRESA</text><text class="pp-s" x="300" y="142">Primeiro, a empresa.</text></g><g class="pp-num"><circle cx="190.75" cy="112" r="19"/><text x="190.75" y="119">1</text></g><g class="pp-tier" data-n="2"><polygon class="pp-shape" points="200.91666666666669,174 399.0833333333333,174 489.70833333333337,324 110.29166666666666,324"/><g class="pp-ic" transform="translate(288 197)"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></g><text class="pp-t" x="300" y="253">CLIENTES</text><text class="pp-s" x="300" y="277">Depois, os clientes.</text></g><g class="pp-num"><circle cx="109.1875" cy="247" r="19"/><text x="109.1875" y="254">2</text></g><g class="pp-tier" data-n="3"><polygon class="pp-shape" points="101.83333333333334,338 498.16666666666663,338 590,490 10,490"/><g class="pp-ic" transform="translate(288 362)"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><path d="M12 15v6"/></g><text class="pp-t" x="300" y="418">NÓS</text><text class="pp-s" x="300" y="442">Por fim, quem trabalha na empresa.</text></g><g class="pp-num"><circle cx="9.5" cy="412" r="19"/><text x="9.5" y="419">3</text></g></svg>
-      <p class="pp-pill">Benefício para a empresa, para os clientes e para nós.</p>
     </div>
     <div class="galt-values-stage"><h3 class="eyebrow">Valores</h3><ul class="galt-emblems"><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 3 28 19 44 24 28 29 24 45 20 29 4 24 20 19Z"/><path d="m24 12 2 10 10 2-10 2-2 10-2-10-10-2 10-2zM12 12l2 2m20 20 2 2m0-24-2 2M14 34l-2 2"/></svg><h3>Fé inabalável</h3></li><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="24" r="16"/><circle cx="24" cy="24" r="9"/><path d="M24 3v9m0 24v9M3 24h9m24 0h9m-21-5 5 5-5 5-5-5z"/></svg><h3>Disciplina</h3></li><li><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 38 21 25l6 4 15-17m-12 0h12v12M6 42h36M13 34v8m9-8v8m9-10v10m9-15v15"/></svg><h3>Proatividade</h3></li></ul></div>
   </div>
@@ -2210,7 +2187,16 @@ function mountGaltPairs(id,first,second,positiveIcons,negativeIcons){
     return '<li class="galt-pair"><span>'+artIcon(positiveIcons[i])+'<span>'+esc(positive)+'</span></span><span>'+artIcon(negativeIcons[i])+'<span>'+esc(second[i]||'')+'</span></span></li>';
   }).join('');
 }
-mountGaltPairs('#galt-practice-rows',CULT.agimos,CULT.naoAgimos,artPracticeGood,artPracticeGray);
+/* Vale de Galt · o conceito (A Revolta de Atlas, Ayn Rand). TEXTO PARA VALIDAR: edite aqui o título e os parágrafos. */
+var GALT_CONCEITO = {
+  titulo:'O vale de quem produz',
+  texto:[
+    'Em A Revolta de Atlas, de Ayn Rand, o Vale de Galt é o lugar escondido para onde vão as pessoas mais produtivas, e lá elas reconstroem tudo com o próprio trabalho.',
+    'Cada um produz, cada um conquista pelo mérito e ninguém vive do esforço do outro.'
+  ]
+};
+$('#galt-conceito-titulo').textContent=GALT_CONCEITO.titulo;
+$('#galt-conceito-texto').innerHTML=GALT_CONCEITO.texto.map(function(t){ return '<p>'+esc(t)+'</p>'; }).join('');
 mountGaltPairs('#galt-leadership-rows',CULT.aristocratas,CULT.oligarcas,artLeadersGood,artLeadersGray);
 /* Reconhecimento: colunas conforme o número de cards (até 4 numa linha; 5-6 em 3 colunas; 7+ em 4) */
 /* V · Reconhecimento: DADOS.reconhecidos (kit/dados.js) monta o quadro dos 4 e um passo por pessoa */
@@ -2923,6 +2909,15 @@ for (let iz=0; iz<galtRows; iz++) {
 }
 
 const galtSummit = galtVertices.reduce((highest,vertex) => vertex[1]>highest[1] ? vertex : highest);
+/* vida no vale: luzes que acendem nas encostas da frente conforme o vale cresce (sorteio fixo, sem relógio: voltar apaga) */
+const galtLights = (() => {
+  let seed = 7;
+  const next = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+  const spots = galtVertices.filter(([x,y,z]) => z>.05 && y>.03 && y<.62 && Math.abs(x)<1.05);
+  const picked = [];
+  while (picked.length<64 && spots.length) picked.push(spots.splice(Math.floor(next()*spots.length),1)[0]);
+  return picked.map(([x,,z]) => ({x,z,appear:.16+next()*.8,size:.7+next()*.7}));
+})();
 const galtPaths = [
   { start:.018, span:.402, color:'#f0c47f',
     route:[[-1.13,.76],[-.98,.64],[-.79,.57],[-.63,.39],[-.48,.37],[-.42,.22],[-.52,.07],[-.40,-.04],[-.32,-.16]] },
@@ -2950,7 +2945,8 @@ function drawGaltMountain() {
 
   const grow=galtMotion.progress;
   const mobile=w<=800 || w/h<=1;
-  const unit=Math.min(w*(mobile?.255:.153),h*(mobile?.222:.309));
+  /* crescimento literal: além de subir, o vale se expande a cada passo */
+  const unit=Math.min(w*(mobile?.255:.153),h*(mobile?.222:.309))*(.80+.20*galtEase(grow));
   const center=w*(mobile?.50:.29), base=h*(mobile?(h<=655?.427:.476):.795);
   const cosYaw=Math.cos(galtMotion.yaw), sinYaw=Math.sin(galtMotion.yaw);
   const tilt=.43, cosTilt=Math.cos(tilt), sinTilt=Math.sin(tilt);
@@ -2977,6 +2973,16 @@ function drawGaltMountain() {
     ink.stroke();
   }
 
+  /* mais luz: um brilho quente atrás do vale que acende junto com o crescimento */
+  if (grow>.02) {
+    const glowX=center, glowY=base-unit*.55, radius=unit*(1.6+1.3*grow);
+    const glow=ink.createRadialGradient(glowX,glowY,0,glowX,glowY,radius);
+    glow.addColorStop(0,'rgba(233,182,98,'+(.20*Math.pow(grow,1.4)).toFixed(3)+')');
+    glow.addColorStop(.55,'rgba(200,140,70,'+(.07*grow).toFixed(3)+')');
+    glow.addColorStop(1,'rgba(200,140,70,0)');
+    ink.fillStyle=glow;
+    ink.fillRect(glowX-radius,glowY-radius,radius*2,radius*2);
+  }
   ink.lineWidth=.8;
   ink.strokeStyle='rgba(91,155,192,.18)';
   for(let i=-8;i<=8;i++) {
@@ -3007,6 +3013,20 @@ function drawGaltMountain() {
     ink.fill();
     ink.stroke();
   }
+
+  ink.save();
+  ink.globalCompositeOperation='lighter';
+  for (const spot of galtLights) {
+    const on=galtEase((grow-spot.appear)/.07);
+    if (on<=0) continue;
+    const at=project(spot.x,galtHeight(spot.x,spot.z)*lift(spot.x,spot.z)+.012,spot.z);
+    const r=(mobile?.8:1.05)*spot.size;
+    ink.fillStyle='rgba(255,196,110,'+(.16*on).toFixed(3)+')';
+    ink.beginPath(); ink.arc(at.x,at.y,r*5,0,6.283); ink.fill();
+    ink.fillStyle='rgba(255,236,190,'+(.85*on).toFixed(3)+')';
+    ink.beginPath(); ink.arc(at.x,at.y,r*1.25,0,6.283); ink.fill();
+  }
+  ink.restore();
 
   if (grow>.90) {
     const [x,elevation,z]=galtSummit;
@@ -3076,6 +3096,185 @@ function drawGaltMountain() {
   }
 }
 addEventListener('resize',drawGaltMountain);
+
+/* Vale de Galt · trabalhadores em poeira de ouro (passo "conceito").
+   Silhuetas desenhadas aqui (enxada, martelo, saco, colheita) num espaço 300x300, amostradas em pontos.
+   Enquanto o passo fica na tela, a poeira sobe do chão, forma um trabalhador, fica, se desfaz e forma o próximo, em ciclo.
+   O laço só roda com a cena e o canvas visíveis (galtObra.kick é chamado pela timeline); fora disso para e limpa. */
+const galtObra = (function(){
+  const cv=$('#galt-poeira'), sec=$('#vale-galt');
+  if (!cv) return {kick(){}};
+  const ctx=cv.getContext('2d');
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  const sm=x=>{ x=Math.max(0,Math.min(1,x)); return x*x*(3-2*x); };
+  const inOut=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  const out3=x=>1-Math.pow(1-x,3);
+  const cor=(k,a)=>'rgba(255,'+Math.round(228-86*k)+','+Math.round(162-128*k)+','+a.toFixed(3)+')';
+  function linha(o,w,pts){ o.lineWidth=w; o.beginPath(); o.moveTo(pts[0],pts[1]); for(let i=2;i<pts.length;i+=2) o.lineTo(pts[i],pts[i+1]); o.stroke(); }
+  function bola(o,x,y,r){ o.beginPath(); o.arc(x,y,r,0,6.283); o.fill(); }
+  function elipse(o,x,y,rx,ry,rot){ o.beginPath(); o.ellipse(x,y,rx,ry,rot||0,0,6.283); o.fill(); }
+  function poli(o,pts){ o.beginPath(); o.moveTo(pts[0],pts[1]); for(let i=2;i<pts.length;i+=2) o.lineTo(pts[i],pts[i+1]); o.closePath(); o.fill(); }
+  function chao(o,x0,x1){ o.fillRect(x0,268,x1-x0,4); }
+  /* todos de perfil, virados para a direita; chão em y=268 */
+  const FIGURAS=[
+    function enxada(o){ /* lavrador de chapéu, enxada cravada na terra */
+      chao(o,24,292); bola(o,236,265,5); bola(o,222,266,3.5); bola(o,250,264,3);
+      linha(o,16,[84,266,100,218,122,170]); linha(o,10,[82,266,104,266]);
+      linha(o,16,[122,170,152,214,162,266]); linha(o,10,[160,266,184,266]);
+      linha(o,32,[122,170,160,108]);
+      bola(o,180,86,16);
+      elipse(o,181,73,29,5,.22); elipse(o,179,66,13,10,.22);
+      linha(o,6,[174,115,262,250]);
+      linha(o,12,[262,250,236,266]);
+      linha(o,12,[158,112,178,148,200,153]);
+      linha(o,12,[162,110,198,140,226,194]);
+    },
+    function martelo(o){ /* construtor de capacete, martelo no alto, parede de tijolos */
+      chao(o,24,292);
+      for (let r=0;r<6;r++) { const y=248-r*21, off=r%2?20:0;
+        for (let x=200-off;x<288;x+=42) { const a=Math.max(200,x), b=Math.min(286,x+38); if (b-a>6) o.fillRect(a,y,b-a,17); } }
+      linha(o,16,[88,266,103,222,118,174]); linha(o,10,[86,266,110,266]);
+      linha(o,16,[118,174,143,222,151,266]); linha(o,10,[149,266,172,266]);
+      linha(o,32,[118,174,128,108]);
+      bola(o,137,86,16);
+      o.beginPath(); o.arc(137,80,18,Math.PI,0); o.fill(); linha(o,5,[115,80,162,80]);
+      linha(o,12,[128,110,111,76,132,48]);
+      linha(o,7,[124,56,166,28]);
+      linha(o,15,[160,15,176,40]);
+      linha(o,12,[131,114,163,138,197,141]);
+    },
+    function saco(o){ /* carregador de boné, saco no ombro, a passos */
+      chao(o,24,292);
+      linha(o,16,[98,266,117,218,140,170]); linha(o,10,[94,266,116,266]);
+      linha(o,16,[140,170,169,214,179,266]); linha(o,10,[177,266,200,266]);
+      linha(o,32,[140,170,154,108]);
+      bola(o,174,90,16);
+      o.beginPath(); o.arc(174,85,17,Math.PI*1.02,Math.PI*-.02); o.fill(); linha(o,4.5,[176,84,200,87]);
+      elipse(o,106,80,46,31,-.3);
+      bola(o,64,64,8); linha(o,4,[60,58,51,47]); linha(o,4,[65,56,66,44]);
+      linha(o,12,[150,112,128,121,116,104]);
+      linha(o,12,[156,112,173,143,188,160]);
+    },
+    function colheita(o){ /* colhedor de chapéu, foice na mão, trigo alto e um feixe já colhido */
+      chao(o,18,292);
+      for (const [x0,x1] of [[50,40],[56,52],[62,64],[68,76]]) { linha(o,3,[x0,268,x1,214]); elipse(o,x1,203,4.5,13,(x1-x0)*.02); }
+      linha(o,6,[46,244,72,244]);
+      for (let i=0;i<6;i++) { const x=212+i*13, top=112+(i%3)*14, tx=x+(i%2?5:-4);
+        linha(o,3.5,[x,268,tx,top]); elipse(o,tx,top-10,5,16,(i%2?.18:-.15)); linha(o,2.5,[x+(tx-x)*.5,212,x+(tx-x)*.5+12,198]); }
+      linha(o,16,[94,266,104,218,118,168]); linha(o,10,[92,266,114,266]);
+      linha(o,16,[118,168,140,214,146,266]); linha(o,10,[144,266,168,266]);
+      linha(o,32,[118,168,156,112]);
+      bola(o,175,92,16);
+      elipse(o,176,79,29,5,.2); elipse(o,174,72,13,10,.2);
+      linha(o,12,[156,114,186,136,212,130]);
+      linha(o,12,[152,118,176,160,202,174]);
+      linha(o,6,[200,174,212,182]);
+      o.lineWidth=5; o.beginPath(); o.arc(224,168,14,Math.PI*.8,Math.PI*2.05); o.stroke();
+    }
+  ];
+  const DPR=Math.min(1.5,devicePixelRatio||1);
+  const FORMA=2.0, FICA=3.3, DESFAZ=1.15, CICLO=FORMA+FICA+DESFAZ;
+  let W=0, H=0, chave='', P=null, raf=0, t0=0, sujo=false;
+
+  function amostrar(desenha,caixa,n){
+    const w=Math.max(1,Math.round(caixa.w)), h=Math.max(1,Math.round(caixa.h));
+    const off=document.createElement('canvas'); off.width=w; off.height=h;
+    const o=off.getContext('2d',{willReadFrequently:true});
+    o.setTransform(caixa.s,0,0,caixa.s,0,0);
+    o.fillStyle='#fff'; o.strokeStyle='#fff'; o.lineCap='round'; o.lineJoin='round';
+    desenha(o);
+    const d=o.getImageData(0,0,w,h).data, cand=[];
+    for (let i=0;i<w*h;i++) if (d[i*4+3]>90) cand.push(i);
+    const pts=[];
+    for (let k=0;k<n;k++) { const i=cand[Math.floor(Math.random()*cand.length)]||0, x=i%w, y=(i-x)/w;
+      pts.push({x:caixa.x+x+rnd(-.5,.5), y:caixa.y+y+rnd(-.5,.5)}); }
+    return pts;
+  }
+  function constroi(){
+    const s=Math.min((W-36)/300,(H-30)/290);
+    if (!(s>0)) return null;
+    const caixa={x:(W-300*s)/2, y:H-18-276*s, w:300*s, h:300*s, s};
+    const N=Math.round(Math.max(1100,Math.min(3200,1500*s*s)));
+    const alvos=FIGURAS.map(f=>amostrar(f,caixa,N));
+    return Array.from({length:N},(_,i)=>({
+      alvos:alvos.map(a=>a[i]),
+      chao:{x:rnd(.04,.96)*W, y:H*rnd(.92,1.06)},
+      vento:alvos.map(()=>({x:rnd(-1,1)*W*.07, y:-rnd(.05,.24)*H})),
+      curva:rnd(-1,1)*Math.min(W,H)*.16,
+      atraso:rnd(0,.28), r:Math.random()<.05?rnd(1.2,1.7):rnd(.45,.95), ph:rnd(0,6.283), tw:rnd(2,4)
+    }));
+  }
+  function prepara(){
+    W=cv.clientWidth; H=cv.clientHeight;
+    if (!W || !H) return false;
+    const k=W+'x'+H;
+    if (k!==chave) { chave=k; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR); P=null; }
+    if (!P) P=constroi();
+    return !!P;
+  }
+  function limpa(){ if (sujo) { ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height); sujo=false; } }
+  const A={x:0,y:0}, B={x:0,y:0};
+  /* posição da partícula no instante t (s desde que o passo abriu); devolve o alfa */
+  function pos(p,t,out){
+    const NF=FIGURAS.length, k=Math.floor(t/CICLO), f=k%NF, local=t-k*CICLO, alvo=p.alvos[f];
+    const yRel=Math.min(1,Math.max(0,(alvo.y-(H*.2))/(H*.8)));
+    if (local<FORMA) {
+      const ant=k===0?null:p.alvos[(k-1)%NF], v=k===0?null:p.vento[(k-1)%NF];
+      const ox=ant?ant.x+v.x:p.chao.x, oy=ant?ant.y+v.y:p.chao.y;
+      const atraso=(1-yRel)*.42+p.atraso, s=Math.min(1,Math.max(0,(local-atraso)/(FORMA-.72)));
+      const e=inOut(s), cx=(ox+alvo.x)/2+p.curva, cy=(oy+alvo.y)/2-Math.abs(p.curva)*.5, a=1-e;
+      out.x=a*a*ox+2*a*e*cx+e*e*alvo.x; out.y=a*a*oy+2*a*e*cy+e*e*alvo.y;
+      out.mov=s>0&&s<1;
+      return k===0?sm(s*2.2):.3+.7*sm(s);
+    }
+    if (local<FORMA+FICA) {
+      out.x=alvo.x+Math.sin(t*1.3+p.ph)*.45; out.y=alvo.y+Math.cos(t*1.1+p.ph)*.45; out.mov=false;
+      return 1;
+    }
+    const v=p.vento[f], m=Math.min(1,Math.max(0,(local-FORMA-FICA-p.atraso*.9)/(DESFAZ-.25))), e=out3(m);
+    out.x=alvo.x+v.x*e+Math.sin(m*5+p.ph)*6*m; out.y=alvo.y+v.y*e; out.mov=m>0&&m<1;
+    return 1-.7*sm(m);
+  }
+  function desenha(t){
+    if (!prepara()) return;
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.globalCompositeOperation='source-over'; ctx.clearRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter'; ctx.lineCap='round'; sujo=true;
+    for (const p of P) {
+      let a=pos(p,t,A);
+      if (a<=.01) continue;
+      a*=.8+.2*Math.sin(t*p.tw+p.ph);
+      const k=Math.min(1,Math.max(0,A.y/H))*.85;
+      if (A.mov) { pos(p,t-.035,B); ctx.strokeStyle=cor(k,.28*a); ctx.lineWidth=p.r*1.2; ctx.beginPath(); ctx.moveTo(B.x,B.y); ctx.lineTo(A.x,A.y); ctx.stroke(); }
+      ctx.fillStyle=cor(k,.9*a); ctx.beginPath(); ctx.arc(A.x,A.y,p.r,0,6.283); ctx.fill();
+      if (p.r>1.2) { ctx.fillStyle=cor(k,.08*a); ctx.beginPath(); ctx.arc(A.x,A.y,p.r*4,0,6.283); ctx.fill(); }
+    }
+  }
+  function ativo(){
+    return !document.hidden && sec.style.visibility!=='hidden' && cv.style.visibility!=='hidden' && parseFloat(cv.style.opacity||'1')>.001;
+  }
+  /* kick pode chegar um instante antes de a cena ficar visível (jump/voltar): espera até ~1,5 s por ela */
+  let espera=0;
+  function quadro(agora){
+    if (!ativo()) {
+      if (!t0 && espera-- > 0) { raf=requestAnimationFrame(quadro); return; }
+      raf=0; t0=0; limpa(); return;
+    }
+    if (!t0) t0=agora;
+    desenha((agora-t0)/1000);
+    raf=requestAnimationFrame(quadro);
+  }
+  function kick(){
+    if (raf || !MOTION) return;
+    espera=90; t0=0; raf=requestAnimationFrame(quadro);
+  }
+  /* sem animação (reduced motion / .static): um trabalhador já formado, parado */
+  if (!MOTION) {
+    const parado=()=>desenha(FORMA+.5);
+    requestAnimationFrame(parado); addEventListener('resize',parado);
+  }
+  return {kick};
+})();
 
 const labCrestPose = { yaw: 0, pitch: 0 };
 const labCrestPainters = [];
@@ -3407,42 +3606,30 @@ R.classList.remove('js-wait');
   tl.addLabel('a',2.65);
 })();
 
-/* Vale de Galt: uma etapa por avanço, com revelações internas automáticas. */
+/* Vale de Galt: uma etapa por avanço; o vale cresce a cada passo (conceito -> liderança -> valores) e volta ao recuar. */
 (function(){
-  var s='#vale-galt', tl=scene(s,{sync:drawGaltMountain});
-  var cards=$$(s+' .galt-card');
+  var s='#vale-galt', tl=scene(s,{sync:function(){ drawGaltMountain(); galtObra.kick(); }});
+  var cards=$$(s+' .galt-card'), obra=$('#galt-poeira');
   rise(tl,$$(s+' .galt-header > *'),.11,{s:.13,d:.55,y:16,b:4});
-  tl.fromTo(galtMotion,{progress:0,yaw:-.43},{progress:.42,yaw:-.35,duration:4.88,ease:'power1.inOut',onUpdate:drawGaltMountain},.20);
+  tl.fromTo(galtMotion,{progress:0,yaw:-.43},{progress:.42,yaw:-.36,duration:3.3,ease:'power1.inOut',onUpdate:drawGaltMountain},.20);
   rise(tl,cards[0],.61,{d:.58,y:18,b:4});
-  rise(tl,$$('#galt-practice-rows .galt-pair'),1.05,{s:.57,d:.42,y:8,b:2});
-  tl.addLabel('praticas',5.25);
+  rise(tl,$$('#galt-conceito-texto > p'),1.0,{s:.35,d:.5,y:10,b:3});
+  tl.fromTo(obra,{autoAlpha:0},{autoAlpha:1,duration:.5,ease:'none',onUpdate:galtObra.kick},1.7);
+  tl.addLabel('conceito',2.6);
 
-  fall(tl,cards[0],5.32,{d:.30,y:10});
-  tl.to(galtMotion,{progress:.71,yaw:-.28,duration:2.63,ease:'power1.inOut',onUpdate:drawGaltMountain},5.29);
-  rise(tl,cards[1],5.65,{d:.6,y:18,b:4});
-  rise(tl,$$('#galt-leadership-rows .galt-pair'),6.2,{s:.44,d:.43,y:8,b:2});
-  tl.addLabel('lideranca',8.16);
+  fall(tl,cards[0],2.68,{d:.30,y:10});
+  tl.to(obra,{autoAlpha:0,duration:.25,ease:'none',onUpdate:galtObra.kick},2.68);
+  tl.to(galtMotion,{progress:.70,yaw:-.28,duration:2.6,ease:'power1.inOut',onUpdate:drawGaltMountain},2.65);
+  rise(tl,cards[1],3.0,{d:.6,y:18,b:4});
+  rise(tl,$$('#galt-leadership-rows .galt-pair'),3.55,{s:.44,d:.43,y:8,b:2});
+  tl.addLabel('lideranca',5.5);
 
-  /* ordem de prioridade: pirâmide de cima para baixo */
-  fall(tl,cards[1],8.24,{d:.30,y:10});
-  tl.to(galtMotion,{progress:.86,yaw:-.24,duration:1.9,ease:'power1.inOut',onUpdate:drawGaltMountain},8.21);
-  rise(tl,s+' .galt-prio-stage',8.5,{d:.01,y:0,b:0});
-  rise(tl,$$(s+' .pp-copy > *'),8.52,{s:.12,d:.5,y:16,b:4});
-  $$(s+' .pp-tier').forEach(function(t,i){
-    var at=9.05+i*.42;
-    tl.fromTo(t,{autoAlpha:0,y:-26,scale:.94,transformOrigin:'50% 50%'},{autoAlpha:1,y:0,scale:1,duration:.6,ease:'back.out(1.5)'},at);
-    tl.fromTo($$(s+' .pp-num')[i],{autoAlpha:0,scale:.4,transformOrigin:'50% 50%'},{autoAlpha:1,scale:1,duration:.4,ease:'back.out(2)'},at+.22);
-  });
-  rise(tl,s+' .pp-pill',10.45,{d:.5,y:12,b:3});
-  tl.addLabel('prioridade',11.05);
-
-  fall(tl,s+' .galt-prio-stage',11.12,{d:.34,y:10});
-  tl.set(s+' .galt-prio-stage',{visibility:'hidden'},11.47);
-  tl.to(galtMotion,{progress:1,yaw:-.19,duration:1.5,ease:'power1.inOut',onUpdate:drawGaltMountain},11.12);
-  tl.to(s+' .galt-model',{opacity:.64,duration:.58},12.35);
-  rise(tl,s+' .galt-values-stage',12.5,{d:.65,y:12,b:2});
-  rise(tl,$$(s+' .galt-emblems li'),12.67,{s:.11,d:.55,y:20,b:2});
-  tl.addLabel('valores',13.5);
+  fall(tl,cards[1],5.58,{d:.30,y:10});
+  tl.to(galtMotion,{progress:1,yaw:-.19,duration:2.3,ease:'power1.inOut',onUpdate:drawGaltMountain},5.55);
+  tl.to(s+' .galt-model',{opacity:.64,duration:.58},7.3);
+  rise(tl,s+' .galt-values-stage',7.45,{d:.65,y:12,b:2});
+  rise(tl,$$(s+' .galt-emblems li'),7.62,{s:.11,d:.55,y:20,b:2});
+  tl.addLabel('valores',8.45);
 })();
 
 /* III · capítulo conquistas */
