@@ -291,23 +291,7 @@ window.DADOS = {
   /* Capítulo V · Reconhecimento. Textos exatamente como enviados pela diretoria (18/12/2026).
      foto: caminho em kit/reconhecimento/ (null = monograma dourado com a inicial; para trocar, salve a foto lá e ponha o caminho)
      enquadramento: object-position da foto (x% y%), para centrar o rosto no recorte vertical. */
-  reconhecidos: [
-    { nome: "Matheus Timóteo", foto: "kit/reconhecimento/timoteo.webp", enquadramento: "55% 30%",
-      valores: ["Fé inabalável", "Proatividade"],
-      texto: [
-        "Timóteo é um exemplo da Fé inabalável e Proatividade.",
-        "Fé inabalável em acreditar que existe uma luz no fim do túnel, mesmo nos tempos de baixa ou quando a pressão está muito grande, entende que permanecer lutando é o mínimo a se fazer.",
-        "A proatividade em agir rápido quando é preciso, a sua energia é contagiante e o espírito de liderança se fortalece a cada dia mais conforme novos desafios e habilidades concebidas.",
-        "Reconhecemos que essas características são fundamentais para nossa cultura."
-      ] },
-    { nome: "Mark", foto: null, enquadramento: "50% 30%",   // foto em aberto
-      valores: ["Disciplina", "Proatividade"],
-      texto: [
-        "Mark é um exemplo da Disciplina e Proatividade.",
-        "Disciplina em executar melhorias sem perder o ritmo, sabendo que sempre é possível alcançar um nível maior e trazer mais tecnologia ainda pra empresa.",
-        "A proatividade em agir imediatamente quando existe um objetivo ou problema a sua frente, fazendo a empresa se antecipar, atender demandas com mais velocidade e força.",
-        "Reconhecemos que essas características são fundamentais para nossa cultura."
-      ] },
+  reconhecidos: [   // ordem de entrada no palco, um por um
     { nome: "Victor Willyans", foto: "kit/reconhecimento/victor.webp", enquadramento: "47% 30%",
       valores: ["Fé inabalável"],
       texto: [
@@ -316,10 +300,34 @@ window.DADOS = {
         "Ele inspira todos ao redor com seu carisma, energia e disposição para vender mais, gerando um senso de pertencimento maior da equipe.",
         "Reconhecemos que essas características são fundamentais para nossa cultura."
       ] },
+    { nome: "Liliane Limeira", foto: "kit/reconhecimento/liliane.webp", enquadramento: "50% 24%",
+      valores: ["Disciplina", "Proatividade"],
+      texto: [
+        "Liliane é um exemplo de Disciplina e Proatividade.",
+        "Disciplina e Proatividade de executar sem esperar, agir apesar das dificuldades e fazer o que precisa ser feito, assumindo a responsabilidade a sua posição.",
+        "Mesmo em tempos difíceis, permaneceu fazendo o seu melhor sem esperar reconhecimento.",
+        "Reconhecemos que essas características são fundamentais para nossa cultura."
+      ] },
     { nome: "Matheus Penedo", foto: "kit/reconhecimento/penedo.webp", enquadramento: "52% 30%",
       valores: ["Fé inabalável", "Proatividade"],
       texto: [   // ATENÇÃO: o 2º parágrafo fala de "Disciplina" e é igual ao do Mark — veio assim; revisar
         "Matheus é um exemplo da Fé Inabalável e Proatividade.",
+        "Disciplina em executar melhorias sem perder o ritmo, sabendo que sempre é possível alcançar um nível maior e trazer mais tecnologia ainda pra empresa.",
+        "A proatividade em agir imediatamente quando existe um objetivo ou problema a sua frente, fazendo a empresa se antecipar, atender demandas com mais velocidade e força.",
+        "Reconhecemos que essas características são fundamentais para nossa cultura."
+      ] },
+    { nome: "Matheus Timóteo", foto: "kit/reconhecimento/timoteo.webp", enquadramento: "55% 30%",
+      valores: ["Fé inabalável", "Proatividade"],
+      texto: [
+        "Timóteo é um exemplo da Fé inabalável e Proatividade.",
+        "Fé inabalável em acreditar que existe uma luz no fim do túnel, mesmo nos tempos de baixa ou quando a pressão está muito grande, entende que permanecer lutando é o mínimo a se fazer.",
+        "A proatividade em agir rápido quando é preciso, a sua energia é contagiante e o espírito de liderança se fortalece a cada dia mais conforme novos desafios e habilidades concebidas.",
+        "Reconhecemos que essas características são fundamentais para nossa cultura."
+      ] },
+    { nome: "Mark", foto: "kit/reconhecimento/mark.webp", enquadramento: "49% 30%",
+      valores: ["Disciplina", "Proatividade"],
+      texto: [
+        "Mark é um exemplo da Disciplina e Proatividade.",
         "Disciplina em executar melhorias sem perder o ritmo, sabendo que sempre é possível alcançar um nível maior e trazer mais tecnologia ainda pra empresa.",
         "A proatividade em agir imediatamente quando existe um objetivo ou problema a sua frente, fazendo a empresa se antecipar, atender demandas com mais velocidade e força.",
         "Reconhecemos que essas características são fundamentais para nossa cultura."
