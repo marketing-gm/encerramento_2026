@@ -1607,6 +1607,29 @@ html[data-art="ouro"] :is(#cap-tecnologia,#cap-reconhecimento) .lab-horizon{back
 #redes .sc-sec dt{color:#fff1dc;font:700 clamp(17px,1.6vw,30px)/1 var(--display);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
 #redes .sc-sec dd{margin:6px 0 0;color:#d6c7b0;font:500 clamp(11px,.92vw,16px)/1.25 var(--sans)}
 @media (max-width:800px),(max-aspect-ratio:1/1){ #redes .sc-num{font-size:clamp(26px,7.5vw,44px)} #redes .sc-sec{grid-template-columns:1fr} }
+/* redes · vídeo (YouTube / TikTok): passo depois dos cards do Instagram, mesma linguagem de card */
+#redes .social-video{display:flex;justify-content:center;align-items:stretch;gap:clamp(12px,2vw,32px);width:min(1300px,89vw)}
+#redes .social-vcard{flex:0 1 calc((100% - (var(--n,1) - 1) * clamp(12px,2vw,32px)) / var(--n,1));max-width:640px}
+#redes .social-card--yt{--social-strip:linear-gradient(112deg,#9e1425,#d73129)}
+#redes .social-card--tt{--social-strip:linear-gradient(112deg,#0d0d12 0%,#1b1b24 52%,#25f4ee33 78%,#fe2c5566 100%)}
+#redes .social-card--yt .social-body{background:radial-gradient(ellipse at 96% 0,#6a1d2366,transparent 72%)}
+#redes .social-card--tt .social-body{background:radial-gradient(ellipse at 96% 0,#1f4c5555,transparent 72%)}
+#redes .social-card--tt .social-platform svg{filter:drop-shadow(-1px 0 0 #25f4ee) drop-shadow(1px 0 0 #fe2c55)}
+#redes .social-vcard .social-platform span{font:700 clamp(13px,1.1vw,20px)/1 var(--sans);letter-spacing:.02em}
+#redes .social-vcard .social-body{grid-template-rows:auto auto;gap:clamp(14px,2.6vh,28px);padding:clamp(14px,1.9vw,32px)}
+#redes .social-vcard .sc-num{font-size:clamp(48px,5.6vw,104px)}
+#redes .svp{list-style:none;margin:0;padding:clamp(10px,1.6vh,18px) 0 0;border-top:1px solid #ffffff1c;display:grid;gap:clamp(10px,1.8vh,20px)}
+#redes .svp li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:clamp(10px,1vw,16px);row-gap:6px}
+#redes .svp .social-brand-mark{width:clamp(34px,min(4vw,6vh),64px)}
+#redes .svp-n{color:#fff3e3;font:650 clamp(13px,1.25vw,22px)/1.15 var(--sans)}
+#redes .svp-v{color:#fff1dc;font:700 clamp(20px,2vw,38px)/1 var(--display);letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+#redes .svp-v small{font-size:.55em;letter-spacing:0;color:var(--goldl)}
+#redes .svp .sc-bar{grid-column:2/-1;margin:0}
+@media (max-width:800px),(max-aspect-ratio:1/1){
+  #redes .social-video{flex-direction:column;align-items:center;width:min(560px,92vw)}
+  #redes .social-vcard{flex:none;width:100%}
+  #redes .social-vcard .sc-num{font-size:clamp(34px,10vw,60px)}
+}
 @media (max-width:800px),(max-aspect-ratio:1/1){
   #redes .social-overview .so-num{font-size:clamp(40px,13vw,90px)}
   #redes .social-views strong{font-size:clamp(26px,7.5vw,44px)}
@@ -1865,6 +1888,7 @@ html[data-art="ouro"] :is(#cap-tecnologia,#cap-reconhecimento) .lab-horizon{back
       <h2 class="h2 art-title-row"><span>Uma voz que <em>chegou longe</em></span></h2>
       <div class="social-overview" id="social-overview"></div>
       <div class="social-grid" id="social-cards"></div>
+      <div class="social-video" id="social-video"></div>
     </div>
   </div>
 </section>
@@ -2362,6 +2386,7 @@ var RK=null;
   function symbol(platform){
     if(platform==='ig') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.35"/><circle cx="17.6" cy="6.65" r="1.05" fill="currentColor" stroke="none"/></svg>';
     if(platform==='yt') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5.25" width="20" height="13.5" rx="4"/><path d="M10 9v6l5-3z" fill="currentColor" stroke="none"/></svg>';
+    if(platform==='tt') return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 3v12.2a3.7 3.7 0 1 1-3.7-3.7"/><path d="M13.5 3c.5 2.7 2.4 4.5 5.2 4.8"/></svg>';
     return '';
   }
   var sumGain=0, sumViews=0, nViews=0;
@@ -2401,6 +2426,33 @@ var RK=null;
     '<p class="so-label">visualizações — <em>quase 100 milhões</em></p>'+
     '<p class="so-side"><b>+'+compactSocial(sumGain)+'</b> novos seguidores no ano</p>'
     :'<p class="so-side"><b>+'+compactSocial(sumGain)+'</b> novos seguidores em '+ANO+'</p>';
+  /* vídeo (YouTube, TikTok): kit/dados.js -> redesVideo. Rede sem nenhum perfil com número não vira card. */
+  var vids=Array.isArray(D.redesVideo)?D.redesVideo:[];
+  function vidNum(v){ /* 5.320.000 -> 5,32 mi · 4.400.000 -> 4,4 mi · 920.000 -> 920 mil */
+    if(v>=1e6){ var m=Math.round(v/1e4)/100; return {n:m,dec:m%1?(Math.round(m*100)%10?2:1):0,u:'mi'}; }
+    if(v>=1e3) return {n:Math.round(v/1e3),dec:0,u:'mil'};
+    return {n:v,dec:0,u:''};
+  }
+  $('#social-video').innerHTML=vids.map(function(r){
+    if(!r||!r.rede) return '';
+    var ps=(Array.isArray(r.perfis)?r.perfis:[]).filter(function(p){ return p&&p.perfil&&num(p.visualizacoes)!=null; });
+    if(!ps.length) return '';
+    var platform=/youtube/i.test(r.rede)?'yt':/tiktok/i.test(r.rede)?'tt':'';
+    var tot=ps.reduce(function(a,p){ return a+num(p.visualizacoes); },0), tb=vidNum(tot);
+    var rows=ps.map(function(p){
+      var v=num(p.visualizacoes), b=vidNum(v), brand=brandOf(p.perfil), w=Math.max(3,Math.round(v/tot*100));
+      var src=brand.style==='--lion'?'kit/marcas/leao-cppem-dourado.png':brand.logo;
+      var mark=src?'<span class="social-brand-mark'+(brand.style?' social-brand-mark'+brand.style:'')+'"><img src="'+esc(src)+'" alt="" decoding="sync"></span>':'';
+      return '<li>'+mark+'<span class="svp-n">'+esc(p.perfil)+'</span><b class="svp-v">'+fmt(b.n,b.dec)+(b.u?' <small>'+b.u+'</small>':'')+'</b>'+
+        '<span class="sc-bar"><i style="--w:'+w+'%"></i></span></li>';
+    }).join('');
+    return '<article class="social-card social-vcard'+(platform?' social-card--'+platform:'')+'">'+
+      '<div class="social-platform">'+symbol(platform)+'<span>'+esc(r.rede)+'</span></div>'+
+      '<div class="social-body"><div class="sc-hero"><strong class="sc-num"><span class="sv-n" data-to="'+tb.n+'" data-dec="'+tb.dec+'">'+fmt(tb.n,tb.dec)+'</span>'+(tb.u?'<small> '+tb.u+'</small>':'')+'</strong>'+
+        '<p class="sc-lbl">visualizações em '+esc(ANO)+'</p></div>'+
+      '<ul class="svp">'+rows+'</ul></div></article>';
+  }).join('');
+  $('#social-video').style.setProperty('--n',$$('#social-video .social-vcard').length||1);
 })();
 
 /* colégio */
@@ -3629,11 +3681,14 @@ R.classList.remove('js-wait');
 
 /* Redes: a mesma hierarquia para todos os perfis. */
 (function(){
-  var s='#redes', cards=$$(s+' .social-card');
+  var s='#redes', cards=$$('#social-cards .social-card'), vcards=$$('#social-video .social-vcard');
   if(!cards.length) return;
-  var tl=scene(s,{ poeiraSaida:function(A){ return (tl.labels.perfis!=null && Math.abs(A.t-tl.labels.perfis)<.02) ? cards : null; } });
+  var tl=scene(s,{ poeiraSaida:function(A){
+    if(tl.labels.video!=null && Math.abs(A.t-tl.labels.video)<.02) return vcards;
+    return (tl.labels.perfis!=null && Math.abs(A.t-tl.labels.perfis)<.02) ? cards : null; } });
   rise(tl,[$(s+' .eyebrow'),$(s+' .h2')],0,{s:.11,d:.45});
   tl.set('#social-cards',{display:'none'},0);
+  tl.set('#social-video',{display:'none'},0);
   var RV=window.__redesViews||{}, sv=$('#so-views');
   tl.fromTo('#social-overview',{autoAlpha:0},{autoAlpha:1,duration:.3},.2);
   rise(tl,$(s+' .so-kicker'),.25,{d:.5,y:14,b:3});
@@ -3655,6 +3710,20 @@ R.classList.remove('js-wait');
   });
   cards.forEach(function(c,i){ var bi=c.querySelector('.sc-bar i'); if(bi) tl.fromTo(bi,{scaleX:0},{scaleX:1,duration:1.1,ease:'power3.out'},3.9+i*.1); });
   tl.addLabel('perfis',5.6);
+  /* passo seguinte: YouTube (e TikTok quando houver número) no lugar dos cards do Instagram */
+  if(vcards.length){
+    fall(tl,cards,5.7,{d:.34,y:-18,s:.04});
+    tl.set('#social-cards',{display:'none'},6.2);
+    tl.set('#social-video',{display:'flex'},6.2);
+    rise(tl,vcards,6.22,{s:.14,d:.62,y:22,b:4});
+    vcards.forEach(function(c,i){
+      var t0=6.32+i*.14, n=c.querySelector('.sv-n');
+      if(n) counter(tl,n,+n.getAttribute('data-to'),+n.getAttribute('data-dec'),t0,1.6,'power3.out');
+      rise(tl,c.querySelectorAll('.svp li'),t0+.35,{s:.12,d:.5,y:10,b:2});
+      Array.prototype.forEach.call(c.querySelectorAll('.svp .sc-bar i'),function(bi,j){ tl.fromTo(bi,{scaleX:0},{scaleX:1,duration:1.1,ease:'power3.out'},t0+.5+j*.12); });
+    });
+    tl.addLabel('video',8.3);
+  }
 })();
 
 /* d · colégio */

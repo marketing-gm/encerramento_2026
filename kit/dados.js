@@ -14,18 +14,19 @@ window.DADOS = {
   // Fonte dos números abaixo: espelho do Conta Azul no Jarvis (ca_recebiveis, parcela PAGA, valor bruto `pago`,
   // por competência, categoria → BU via fin_categorias; mesma regra de lib/ltv/motor.ts carregarBase). Lido em 15/12/2026.
   faturamento: {
-    total: 2875741.65, // Σ das 3 BUs pagas em 2026 (jan–15/dez), Unicive COM repasse (decisão do usuário 16/12). CA "Total do período" = 2.836.146,38
+    // +51.493,96 RECEBIDO PRESENCIALMENTE (usuário, 18/12/2026): entra no total e na Unicive (não passou pelo Conta Azul).
+    total: 2927235.61, // Σ das 3 BUs pagas em 2026 (jan–15/dez), Unicive COM repasse (decisão do usuário 16/12) + 51.493,96 presencial (18/12). Antes: 2.875.741,65. CA "Total do período" = 2.836.146,38
     totalCalculado: 2882576.41, // Σ pago 2026 (jan–15/dez), todas as categorias, inclui repasse Unicive 486.190,55; sem repasse = 2.396.385,86
     totalAnterior: 1383319.01,  // Σ pago 2025 (jan–dez), mesma regra; inclui repasse Unicive 451.257,92; sem repasse = 932.061,09
     porBu: {
       cppem: 1456469.39,   // 2026, categorias da BU CPPEM
       colegio: 755114.77,  // 2026, BU Colégio: 732.607,10 com cliente + 22.507,67 parcelas sem cliente
-      unicive: 664157.49   // 2026, BU Unicive COM repasse: 177.966,94 + repasse 486.190,55; fora de BU 6.834,76 ("Sem BU")
+      unicive: 715651.45   // 2026, BU Unicive COM repasse: 177.966,94 + repasse 486.190,55 (= 664.157,49 no CA) + 51.493,96 recebido presencialmente (usuário, 18/12); fora de BU 6.834,76 ("Sem BU")
     },
     // Faturamento por UF do cliente (mesma base: pago, competência, categoria com BU). semUf = repasse Unicive + parcelas sem cliente/sem endereço.
     // 2026 até 15/12; 2025 ano inteiro. Lido em 16/12/2026.
     porUf: { PE:2271831.17, PB:25678.12, AL:13977.87, BA:7630.54, SE:6185.89, PA:6038.30, RN:4810.82, MG:4619.14, CE:4334.95, GO:3277.05, SP:3165.67, RJ:1781.90, MA:1096.54, PR:1008.20, RR:645.51, AM:619.01, DF:594.90, MT:509.60, PI:439.22, SC:319.41, RS:309.28, AC:299.80, MS:123.62, ES:89.60, RO:79.71, TO:19.90 },
-    semUf: 516255.93,
+    semUf: 567749.89, // 516.255,93 do CA + 51.493,96 presencial (18/12, sem estado): Σ porUf + semUf continua = total
     porUfAnterior: { PE:873657.46, PB:7175.76, CE:6466.15, BA:6359.27, AL:5896.98, SE:4256.89, RN:3784.61, GO:2745.04, RS:2694.98, MS:2474.30, RJ:2459.61, MG:2308.50, SP:1572.19, PA:1423.42, SC:1121.73, MA:956.60, PI:854.58, MT:792.33, ES:287.00, RO:250.00, RR:212.00, PR:200.00, TO:82.84, AC:29.99 },
     semUfAnterior: 454727.92,
     // Faturamento 2026 por município de PE (mesma base da Geolocalização do Jarvis; id = código IBGE, casa com kit/geo GEO_PE).
@@ -217,6 +218,24 @@ window.DADOS = {
     { perfil: "Everton Mota", rede: "Instagram", inicio: 69678, atual: 106378, ganhoAno: 36700, alcanceAno: 6100000, visualizacoes: 28985786, varVisualizacoes: 59.6, fbVisualizacoes: 1896233 },
     { perfil: "Colégio CPPEM", rede: "Instagram", inicio: 5500, atual: 20100, ganhoAno: 14600, alcanceAno: 1400000, visualizacoes: 15899052, varVisualizacoes: 102.8, fbVisualizacoes: 3238 },
     { perfil: "Unicive", rede: "Instagram", inicio: 5455, atual: 13755, ganhoAno: 8300, alcanceAno: 1200000, visualizacoes: 6353575, varVisualizacoes: 207.5, fbVisualizacoes: 2534 }
+  ],
+  /* Vídeo (passo seguinte aos cards do Instagram, no slide "Uma voz que chegou longe").
+     Fica FORA de `redes` de propósito: o número grande do slide (99.864.416) é só Instagram.
+     Cada rede vira um card: soma das visualizações dos perfis com número + uma linha por perfil.
+     Perfil com visualizacoes null não aparece; rede sem nenhum perfil com número NÃO renderiza o card.
+     YouTube: visualizações 2026 no YouTube Studio (usuário, 18/12/2026).
+     TikTok: AINDA SEM NÚMERO. Para ligar, preencha `visualizacoes` (número inteiro de visualizações em 2026,
+     ex.: 1250000) em cada perfil que tiver; pode apagar ou acrescentar perfis { perfil: "...", visualizacoes: N }.
+     O nome do perfil define o logo (CPPEM / Colégio / Unicive / Everton Mota). */
+  redesVideo: [
+    { rede: "YouTube", perfis: [
+      { perfil: "CPPEM Concursos", visualizacoes: 4400000 },
+      { perfil: "Colégio CPPEM",   visualizacoes: 920000 }
+    ] },
+    { rede: "TikTok", perfis: [
+      { perfil: "CPPEM Concursos", visualizacoes: null },
+      { perfil: "Colégio CPPEM",   visualizacoes: null }
+    ] }
   ],
   colegio: { alunosPrimeiroAno: 128, formatura: true, mascotes: ["kit/mascotes/leoleão.PNG","kit/mascotes/leoa.PNG","kit/mascotes/carcara.PNG","kit/mascotes/lobomax.PNG"] },
   ia: ["Claude", "ChatGPT", "Gemini", "DeepSeek"],
