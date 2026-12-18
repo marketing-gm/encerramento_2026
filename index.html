@@ -3902,6 +3902,8 @@ SCENES.forEach(function(sc,i){
   gsap.set(sc.el,{autoAlpha:0,yPercent:0});
 });
 
+/* sons (kit/som.js) leem a cena e o passo atuais daqui */
+window.__deck={scenes:SCENES,beats:BEATS,get cur(){ return CUR; }};
 var tag=$('#chapter-tag'), lastTag='';
 function setTag(t){ if(!t||t===lastTag) return; lastTag=t; gsap.to(tag,{opacity:0,duration:.25,onComplete:function(){ var p=t.split(' · '); tag.innerHTML=p.length>1?'<b>'+esc(p[0])+'</b> · '+esc(p[1]):esc(t); gsap.to(tag,{opacity:1,duration:.5}); }}); }
 function setProgress(k){ gsap.to('#progress i',{scaleX:BEATS.length>1?k/(BEATS.length-1):1,duration:.8,ease:'power2.out'}); }
@@ -4689,5 +4691,6 @@ window.poeiraTransicao = function (de, para, opc) {
 .poeira-trans{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
 </style>
 
+<script src="kit/som.js" defer></script>
 </body>
 </html>
