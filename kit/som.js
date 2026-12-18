@@ -7,13 +7,14 @@
    Ajuste de volume: VOL abaixo. */
 (function(){
 'use strict';
-var VOL = { geral:.9, cultura:1, moedas:.16, caixa:.7, cliques:.07, pop:.25, festa:1 };
+var VOL = { geral:.9, cultura:1, contadora:.5, moedas:.55, caixa:.85, cliques:.07, pop:.25, festa:1 };
 var SONS = {
   prato:  'kit/som/prato-invertido.wav',
   impacto:'kit/som/impacto.wav',
   caixa:  'kit/som/caixa-registradora.wav',
   uau:    'kit/som/criancas-uau.wav',
-  festa:  'kit/som/grupo-comemora.wav'
+  /* moedas caindo no pote (biblioteca vidIQ): junto com o ka-ching */
+  m1:'kit/som/moedas-pote.wav'
 };
 
 var LOG=window.__somLog=[]; function reg(x){ LOG.push(x); if(LOG.length>200) LOG.shift(); }
@@ -36,12 +37,16 @@ function ctx(){
 function destravar(){ var a=ctx(); if(a && a.state==='suspended') a.resume(); }
 ['keydown','mousedown','touchstart'].forEach(function(ev){ addEventListener(ev,destravar,{capture:true,passive:true}); });
 
-function arquivo(k,vol,quando){
-  if(!AC||!ligado) return null;
+/* o: {ini: segundo do arquivo onde começa, dur: quanto toca (com fade no fim), rate: velocidade/altura} */
+function arquivo(k,vol,quando,o){
+  if(!AC||!ligado) return null; o=o||{};
   var b=BUF[k]; if(!b) return null;
-  if(typeof b==='string'){ try{ var el=new Audio(b); el.volume=Math.min(1,vol*VOL.geral); el.play().catch(function(){}); }catch(e){} return null; }
-  var s=AC.createBufferSource(), g=AC.createGain(); s.buffer=b; g.gain.value=vol;
-  s.connect(g); g.connect(MASTER); s.start(quando||AC.currentTime); return {s:s,g:g};
+  if(typeof b==='string'){ try{ var el=new Audio(b); el.volume=Math.min(1,vol*VOL.geral); if(o.ini) el.currentTime=o.ini; el.play().catch(function(){});
+    if(o.dur) setTimeout(function(){ el.pause(); },o.dur*1000); }catch(e){} return null; }
+  var t=Math.max(quando||0,AC.currentTime), s=AC.createBufferSource(), g=AC.createGain(); s.buffer=b; g.gain.setValueAtTime(vol,t);
+  if(o.rate) s.playbackRate.value=o.rate;
+  if(o.dur){ var fd=Math.min(.3,o.dur*.35); g.gain.setValueAtTime(vol,t+o.dur-fd); g.gain.linearRampToValueAtTime(0,t+o.dur); }
+  s.connect(g); g.connect(MASTER); s.start(t,o.ini||0,o.dur?o.dur+.02:undefined); return {s:s,g:g};
 }
 
 /* ---------- 1 · Cultura: grave contínuo que sobe -> prato invertido -> BRAAAM de trailer -> corte seco ---------- */
@@ -68,7 +73,9 @@ function culturaSobe(t0,dur){
   CULT.ng.gain.setValueAtTime(0,t); CULT.ng.gain.linearRampToValueAtTime(.5,t+dur);
   CULT.bp.frequency.setValueAtTime(300,t); CULT.bp.frequency.exponentialRampToValueAtTime(5000,t+dur);
 }
-function culturaGrave(){ if(!CULT) return; var t=AC.currentTime; CULT.out.gain.setValueAtTime(0,t); CULT.out.gain.linearRampToValueAtTime(.16*VOL.cultura,t+1.6); }
+function culturaGrave(){ if(!CULT) return; var t=AC.currentTime, g=CULT.out.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value,t); g.linearRampToValueAtTime(.2*VOL.cultura,t+1.4); }
+/* slide anterior à cultura: o grave já entra, bem baixo (quase só se sente) */
+function culturaBaixo(){ if(!AC||!ligado) return; reg('cultura-baixo'); if(!CULT) culturaInicio(); var t=AC.currentTime, g=CULT.out.gain; g.cancelScheduledValues(t); g.setValueAtTime(g.value,t); g.linearRampToValueAtTime(.045*VOL.cultura,t+2.5); }
 function culturaFim(seco){
   if(!CULT||!AC) return; var c=CULT, t=AC.currentTime; CULT=null;
   c.out.gain.cancelScheduledValues(t); c.out.gain.setValueAtTime(c.out.gain.value,t); c.out.gain.linearRampToValueAtTime(0,t+(seco?.03:.4));
@@ -106,16 +113,44 @@ function silencio(){            /* corte seco: some tudo, inclusive a cauda do r
   try{ VERB.disconnect(); VERB.connect(MASTER); }catch(e){}
 }
 
-/* ---------- 2 · moedas (altura sobe com o contador) ---------- */
-var ultMoeda=0;
-function moeda(p){
-  if(!AC||!ligado) return; var agora=performance.now(); if(agora-ultMoeda<55) return; ultMoeda=agora;
-  var t=AC.currentTime, f=1500*(1+p*1.3)*(0.96+Math.random()*.08);
-  [1,2.76,5.4].forEach(function(m,i){
-    var o=AC.createOscillator(), g=AC.createGain(); o.type='sine'; o.frequency.value=f*m;
-    g.gain.setValueAtTime(VOL.moedas*(i?.35/i:1),t); g.gain.exponentialRampToValueAtTime(.0001,t+.09+(i?0:.08));
-    o.connect(g); g.connect(MASTER); o.start(t); o.stop(t+.2); });
+/* ---------- 2 · máquina contadora de cédulas: "trrrrr" das notas passando, acelera conforme o total sobe ---------- */
+var CONT=null, flick=null, ultP=0, ultChamada=0;
+function flickBuf(){ /* uma nota passando: estalo curto de papel */
+  var n=Math.round(AC.sampleRate*.03), b=AC.createBuffer(1,n,AC.sampleRate), d=b.getChannelData(0);
+  for(var i=0;i<n;i++){ var x=i/n; d[i]=(Math.random()*2-1)*Math.exp(-x*9)*(i<AC.sampleRate*.0008?i/(AC.sampleRate*.0008):1); }
+  return b;
 }
+function contadoraInicio(){
+  if(!AC||!ligado||CONT) return; if(!flick) flick=flickBuf();
+  var out=AC.createGain(); out.gain.value=0; out.connect(MASTER);
+  var hp=AC.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=900; hp.connect(out);
+  var bp=AC.createBiquadFilter(); bp.type='peaking'; bp.frequency.value=3200; bp.gain.value=7; bp.Q.value=.9; bp.connect(hp);
+  /* motor da máquina: zumbido grave discreto */
+  var mot=AC.createOscillator(), mg=AC.createGain(), mlp=AC.createBiquadFilter(); mot.type='sawtooth'; mot.frequency.value=92;
+  mlp.type='lowpass'; mlp.frequency.value=380; mg.gain.value=.05; mot.connect(mlp); mlp.connect(mg); mg.connect(out); mot.start();
+  var t=AC.currentTime; out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(VOL.contadora,t+.12);
+  CONT={out:out,bp:bp,mot:mot,prox:t+.02,timer:setInterval(agenda,25),n:0}; reg('contadora');
+}
+function agenda(){ /* agenda as notas ~100 ms à frente no relógio do áudio: ritmo firme de máquina */
+  if(!CONT) return; var agora=AC.currentTime;
+  if(performance.now()-ultChamada>220) return contadoraFim();          /* o número parou de subir */
+  var hz=17+ultP*19;                                                   /* 17 → 36 notas por segundo */
+  CONT.mot.frequency.setTargetAtTime(92+ultP*40,agora,.2);
+  while(CONT.prox<agora+.1){
+    var s=AC.createBufferSource(), g=AC.createGain(); s.buffer=flick; s.playbackRate.value=.9+Math.random()*.25;
+    g.gain.value=.55+Math.random()*.45; s.connect(g); g.connect(CONT.bp); s.start(Math.max(CONT.prox,agora));
+    CONT.prox+=1/hz*(.96+Math.random()*.08); CONT.n++;
+  }
+}
+function contadoraFim(){
+  if(!CONT) return; var c=CONT, t=AC.currentTime; CONT=null; clearInterval(c.timer); reg('notas:'+c.n);
+  c.out.gain.cancelScheduledValues(t); c.out.gain.setValueAtTime(c.out.gain.value,t); c.out.gain.linearRampToValueAtTime(0,t+.08);
+  setTimeout(function(){ try{ c.mot.stop(); c.out.disconnect(); }catch(e){} },300);
+}
+var travaCont=0;
+function moeda(p){ if(!AC||!ligado||performance.now()-travaCont<2500) return; ultP=p; ultChamada=performance.now(); contadoraInicio(); }
+/* o "ka-CHING": o sino do arquivo está em ~0,70 s; começa adiantado para o sino cair no instante em que o total para */
+function kaching(){ travaCont=performance.now(); contadoraFim(); arquivo('caixa',VOL.caixa,0,{ini:.38,dur:2.2}); arquivo('m1',VOL.moedas,AC?AC.currentTime+.32:0); }
 /* ---------- 3 · cliques abafados + pop ---------- */
 var ultClique=0, ruido=null;
 function clique(){
@@ -133,23 +168,27 @@ function pop(){
 
 /* ---------- gatilhos ---------- */
 function num(txt){ var s=String(txt||'').replace(/[^\d,.-]/g,''); if(!s) return NaN; s=s.replace(/\./g,'').replace(',','.'); return parseFloat(s); }
-var DECK=null, cenaAtual=null, tAnt=0;
+var DECK=null, cenaAtual=null, tAnt=0, kCult=-1, preCult=false;
 var CUES={
   'cap-cultura':[
-    [.2,  function(){ culturaInicio(); culturaGrave(); }],
+    [.01, function(){ if(!CULT) culturaInicio(); culturaGrave(); }],   /* clicou para prosseguir: o grave que já estava baixo sobe */
     [2.65,function(){ culturaSobe(2.65,5.6); }],
     [6.47,function(){ arquivo('prato',.8*VOL.cultura); }],   /* termina junto com o flash de EXCELENTES */
     [8.38,braaam],
     [10.0,silencio]                                          /* escurece: silêncio total */
   ],
   'colegio':[
-    [2.66,function(){ arquivo('uau',1*VOL.festa); arquivo('festa',.7*VOL.festa, AC?AC.currentTime+.05:0); pop(); }]
+    [2.66,function(){ arquivo('uau',1*VOL.festa,0,{dur:1.05}); pop(); }]   /* só o 1º "uau" do arquivo, curto */
   ]
 };
 function tick(){
   if(!DECK) return;
   var B=DECK.beats[DECK.cur]; if(!B) return; var sc=DECK.scenes[B.s]; if(!sc) return;
   var id=sc.el.id, t=sc.tl.time();
+  /* pré-cultura: no último passo antes da cultura o grave começa baixinho; saiu para outro lugar, some */
+  if(kCult<0){ for(var q=0;q<DECK.beats.length;q++){ if(DECK.scenes[DECK.beats[q].s].el.id==='cap-cultura'){ kCult=q; break; } } }
+  if(DECK.cur===kCult-1){ if(!preCult && AC && ligado){ preCult=true; culturaBaixo(); } }
+  else if(preCult){ preCult=false; if(id!=='cap-cultura') culturaFim(false); }
   if(id!==cenaAtual){
     if(cenaAtual==='cap-cultura'){ culturaFim(true); silencio(); }
     cenaAtual=id; tAnt=(t<.05)?-1:t; return;              /* entrou pulando no meio: não dispara o que ficou para trás */
@@ -168,11 +207,12 @@ function observar(sel,cena,fn){
 }
 function iniciar(){
   DECK=window.__deck; if(!DECK||!window.gsap){ return setTimeout(iniciar,300); }
+  var D=window.DADOS||{}, fatTotal=+(D.faturamento&&D.faturamento.total)||0, fim=+window.__fatFim;
+  if(fim>.4) CUES.faturamento=[[fim-.32,function(){ reg('caixa'); kaching(); }]];
   gsap.ticker.add(tick);
-  var D=window.DADOS||{}, fatTotal=+(D.faturamento&&D.faturamento.total)||0, deu=false;
   observar('#fat-ex','faturamento',function(v){
     if(!fatTotal) return; var p=Math.min(1,v/fatTotal);
-    if(p>=.9995){ if(!deu){ deu=true; reg('caixa'); arquivo('caixa',VOL.caixa); } } else { deu=false; reg('moeda'); moeda(p); }
+    if(p<.985){ reg('moeda'); moeda(p); }
   });
   var vt=+((window.__redesViews||{}).total)||0, popou=false;
   observar('#so-views','redes',function(v){
@@ -180,7 +220,7 @@ function iniciar(){
   });
   addEventListener('keydown',function(e){
     if(e.altKey||e.ctrlKey||e.metaKey||(e.key!=='m'&&e.key!=='M')) return;
-    ligado=!ligado; if(MASTER) MASTER.gain.value=ligado?VOL.geral:0; if(!ligado){ culturaFim(true); silencio(); }
+    ligado=!ligado; if(MASTER) MASTER.gain.value=ligado?VOL.geral:0; if(!ligado){ culturaFim(true); silencio(); contadoraFim(); }
     aviso(ligado?'Som ligado':'Som desligado');
   });
 }
