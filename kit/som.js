@@ -12,7 +12,9 @@ var SONS = {
   prato:  'kit/som/prato-invertido.wav',
   impacto:'kit/som/impacto.wav',
   caixa:  'kit/som/caixa-registradora.wav',
-  uau:    'kit/som/criancas-uau.wav',
+  grito:  'kit/som/crianca-grita.wav',
+  /* máquina contadora de cédulas real (efeito livre do YouTube), cortada em loop sem emenda */
+  cont:   'kit/som/contadora.wav',
   /* moedas caindo no pote (biblioteca vidIQ): junto com o ka-ching */
   m1:'kit/som/moedas-pote.wav'
 };
@@ -121,7 +123,14 @@ function flickBuf(){ /* uma nota passando: estalo curto de papel */
   return b;
 }
 function contadoraInicio(){
-  if(!AC||!ligado||CONT) return; if(!flick) flick=flickBuf();
+  if(!AC||!ligado||CONT) return;
+  var b=BUF.cont;
+  if(b && typeof b!=='string'){ /* gravação real em loop; acelera um pouco conforme o total sobe */
+    var t0=AC.currentTime, o=AC.createGain(), s=AC.createBufferSource(); s.buffer=b; s.loop=true; s.playbackRate.value=.95;
+    o.gain.setValueAtTime(0,t0); o.gain.linearRampToValueAtTime(VOL.contadora,t0+.06); s.connect(o); o.connect(MASTER); s.start(t0,Math.random()*b.duration*.5);
+    CONT={out:o,src:s,timer:setInterval(agenda,25),n:0,real:true}; reg('contadora'); return;
+  }
+  if(!flick) flick=flickBuf();
   var out=AC.createGain(); out.gain.value=0; out.connect(MASTER);
   var hp=AC.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=900; hp.connect(out);
   var bp=AC.createBiquadFilter(); bp.type='peaking'; bp.frequency.value=3200; bp.gain.value=7; bp.Q.value=.9; bp.connect(hp);
@@ -134,6 +143,7 @@ function contadoraInicio(){
 function agenda(){ /* agenda as notas ~100 ms à frente no relógio do áudio: ritmo firme de máquina */
   if(!CONT) return; var agora=AC.currentTime;
   if(performance.now()-ultChamada>220) return contadoraFim();          /* o número parou de subir */
+  if(CONT.real){ CONT.src.playbackRate.setTargetAtTime(.95+ultP*.3,agora,.15); return; }
   var hz=17+ultP*19;                                                   /* 17 → 36 notas por segundo */
   CONT.mot.frequency.setTargetAtTime(92+ultP*40,agora,.2);
   while(CONT.prox<agora+.1){
@@ -145,7 +155,7 @@ function agenda(){ /* agenda as notas ~100 ms à frente no relógio do áudio: r
 function contadoraFim(){
   if(!CONT) return; var c=CONT, t=AC.currentTime; CONT=null; clearInterval(c.timer); reg('notas:'+c.n);
   c.out.gain.cancelScheduledValues(t); c.out.gain.setValueAtTime(c.out.gain.value,t); c.out.gain.linearRampToValueAtTime(0,t+.08);
-  setTimeout(function(){ try{ c.mot.stop(); c.out.disconnect(); }catch(e){} },300);
+  setTimeout(function(){ try{ (c.src||c.mot).stop(); c.out.disconnect(); }catch(e){} },300);
 }
 var travaCont=0;
 function moeda(p){ if(!AC||!ligado||performance.now()-travaCont<2500) return; ultP=p; ultChamada=performance.now(); contadoraInicio(); }
@@ -178,7 +188,7 @@ var CUES={
     [10.0,silencio]                                          /* escurece: silêncio total */
   ],
   'colegio':[
-    [2.66,function(){ arquivo('uau',1*VOL.festa,0,{dur:1.05}); pop(); }]   /* só o 1º "uau" do arquivo, curto */
+    [2.66,function(){ arquivo('grito',1*VOL.festa,0,{dur:2.4}); pop(); }]   /* crianças gritando de alegria, curto */
   ]
 };
 function tick(){

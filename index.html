@@ -1300,6 +1300,22 @@ html[data-art="ouro"] :is(#cap-tecnologia,#cap-reconhecimento) .lab-horizon{back
   .g2g-hero{font-size:clamp(34px,11vw,64px);letter-spacing:.08em}
   .g2g-sub{font-size:clamp(22px,7vw,40px)}
 }
+/* ---- II · Cultura de disciplina ---- */
+.disc-wrap{display:flex;flex-direction:column;align-items:center;text-align:center;max-width:min(1180px,88vw);margin:0 auto}
+.disc-title{margin:0}
+.disc-list{list-style:none;margin:clamp(16px,3.4vh,40px) 0 0;padding:0;display:flex;flex-direction:column;gap:clamp(8px,1.6vh,20px);max-width:60ch}
+.disc-list li{font:300 clamp(15px,min(1.45vw,2.6vh),27px)/1.42 var(--sans);color:var(--cream)}
+.disc-list li b{font-weight:600;color:var(--goldl)}
+.disc-list li+li::before{content:"";display:block;width:clamp(26px,3vw,48px);height:1px;margin:0 auto clamp(8px,1.6vh,20px);background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.disc-alerta{margin:clamp(18px,3.6vh,46px) 0 0;padding:clamp(14px,2.4vh,26px) clamp(20px,2.6vw,44px);border:1px solid var(--gold);border-radius:4px;background:rgba(229,160,0,.08);box-shadow:0 0 60px rgba(229,160,0,.14);font:600 clamp(13px,1.3vw,23px)/1.5 var(--sans);letter-spacing:.09em;text-transform:uppercase;color:#fff1d7;max-width:56ch}
+.disc-alerta em{font-style:normal;color:var(--gold)}
+@media (max-width:800px),(max-aspect-ratio:1/1){ .disc-list li{font-size:clamp(14px,4vw,19px)} .disc-alerta{font-size:clamp(11px,3.3vw,15px)} }
+/* ---- Fechamento · QR da marca nova ---- */
+.fim-qr{position:absolute;right:clamp(16px,3vw,56px);bottom:clamp(16px,4vh,52px);display:flex;align-items:center;gap:clamp(12px,1.2vw,22px);padding:clamp(10px,1vw,16px);border-radius:10px;background:#F5EEDF;color:#120c04;box-shadow:0 18px 50px rgba(0,0,0,.45);z-index:3}
+.fim-qr img{display:block;width:clamp(96px,9vw,170px);height:auto}
+.fim-qr p{margin:0;padding-right:clamp(4px,.6vw,10px);text-align:left;font:600 clamp(9px,.78vw,13px)/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#6b4a0e}
+.fim-qr p b{display:block;margin-top:.35em;font:500 clamp(16px,1.45vw,26px)/1.1 var(--serif);letter-spacing:0;text-transform:none;color:#120c04}
+@media (max-width:800px),(max-aspect-ratio:1/1){ .fim-qr{left:50%;right:auto;transform:translateX(-50%)} }
 /* ---- V · Reconhecimento (modelo) ---- */
 /* ---- IV · avanço tecnológico (DADOS.tech2026) ---- */
 :is(#tech-auto,#tech-hub,#tecnologia,#tech-2027) .layer{gap:clamp(12px,2.6vh,30px)}
@@ -1794,6 +1810,22 @@ html[data-art="ouro"] :is(#cap-tecnologia,#cap-reconhecimento) .lab-horizon{back
   </div>
 </section>
 
+<section class="scene pin" id="disciplina">
+  <div class="frame">
+    <div class="g2g-glow" aria-hidden="true"></div>
+    <div class="layer"><div class="disc-wrap">
+      <p class="eyebrow">Good to Great · Jim Collins</p>
+      <h2 class="h2 disc-title art-title-row"><span>Cultura de <em>disciplina</em></span></h2>
+      <ul class="disc-list">
+        <li>Pessoas disciplinadas fazem o que precisa ser feito, <b>sem supervisão excessiva.</b></li>
+        <li>Pensamento disciplinado, ação disciplinada, e <b>nenhuma burocracia desnecessária.</b></li>
+        <li>Disciplina é o oposto de controle: você não precisa de regras demais quando <b>as pessoas certas sabem o que fazer.</b></li>
+      </ul>
+      <p class="disc-alerta">Se a pessoa ou o grupo de pessoas exige constante controle dos líderes, <em>eles não são disciplinados.</em></p>
+    </div></div>
+  </div>
+</section>
+
 <section class="scene pin" id="dicionario">
   <div class="frame">
     <div class="lab-valley-art" aria-hidden="true"></div>
@@ -2086,6 +2118,7 @@ html[data-art="ouro"] :is(#cap-tecnologia,#cap-reconhecimento) .lab-horizon{back
       <p class="fim-t">Obrigado, equipe.</p>
       <p class="fim-s" id="fim-s">2027: de bom a excelente</p>
     </div>
+    <div class="fim-qr"><img src="kit/marcas/qr-grupo-motaa.svg" alt="QR code do Instagram @grupo.motaa"><p>Siga a marca nova<b>@grupo.motaa</b></p></div>
   </div>
 </section>
 </main>
@@ -2487,12 +2520,18 @@ var RK=null;
         (growth!=null?'<div><dt>'+growthValue+'</dt><dd>'+(platform==='yt'?'novos inscritos':'novos seguidores')+'</dd></div>':'')+
       '</dl></div></article>';
   }).join('');
+  /* total do ano soma também os perfis de vídeo (YouTube/TikTok) que têm número em kit/dados.js -> redesVideo */
+  var redesNoTotal=sumViews>0?['Instagram']:[];
+  (Array.isArray(D.redesVideo)?D.redesVideo:[]).forEach(function(r){ if(!r||!r.rede) return; var algum=false;
+    (Array.isArray(r.perfis)?r.perfis:[]).forEach(function(p){ var v=p&&num(p.visualizacoes); if(v!=null){ sumViews+=v; nViews++; algum=true; } });
+    if(algum) redesNoTotal.push(r.rede); });
+  var cemMi=sumViews>=1e8?'mais de '+Math.floor(sumViews/1e8)*100+' milhões':sumViews>=9e7?'quase 100 milhões':'';
   window.__redesViews={total:sumViews,n:nViews,gain:sumGain};
   if(!holder.firstElementChild) $('#redes').style.display='none';
   else $('#social-overview').innerHTML=sumViews>0?
-    '<p class="so-kicker">Instagram · '+nViews+' perfis · '+ANO+'</p>'+
+    '<p class="so-kicker">'+redesNoTotal.join(' + ')+' · '+nViews+' perfis · '+ANO+'</p>'+
     '<strong class="so-num"><span id="so-views">'+fmt(sumViews,0)+'</span></strong>'+
-    '<p class="so-label">visualizações — <em>quase 100 milhões</em></p>'+
+    '<p class="so-label">visualizações'+(cemMi?' — <em>'+cemMi+'</em>':'')+'</p>'+
     '<p class="so-side"><b>+'+compactSocial(sumGain)+'</b> novos seguidores no ano</p>'
     :'<p class="so-side"><b>+'+compactSocial(sumGain)+'</b> novos seguidores em '+ANO+'</p>';
   /* vídeo (YouTube, TikTok): kit/dados.js -> redesVideo. Rede sem nenhum perfil com número não vira card. */
@@ -3748,6 +3787,19 @@ R.classList.remove('js-wait');
   tl.addLabel('titulo',3.1);
 })();
 
+/* Cultura de disciplina: 3 frases, depois o alerta */
+(function(){
+  var s='#disciplina', tl=scene(s), li=$(s+' .disc-list li');
+  tl.fromTo(s+' .g2g-glow',{autoAlpha:0,scale:.6},{autoAlpha:.55,scale:1,duration:1.4,ease:'power2.out'},0);
+  tl.set(s+' .disc-alerta',{autoAlpha:0},0);
+  rise(tl,[$(s+' .eyebrow'),$(s+' .disc-title')],0,{s:.14,d:.7});
+  rise(tl,li,.7,{s:.45,d:.75,y:18,b:6});
+  tl.addLabel('frases',2.4);
+  tl.to(li,{opacity:.4,duration:.6,ease:'power2.out'},2.5);
+  tl.fromTo(s+' .disc-alerta',{autoAlpha:0,y:20,scale:.96,filter:'blur(8px)'},{autoAlpha:1,y:0,scale:1,filter:'blur(0px)',duration:.8,ease:'power3.out'},2.6);
+  tl.addLabel('alerta',3.5);
+})();
+
 /* O dicionário revela as quatro palavras em um percurso contínuo. */
 (function(){
   var s='#dicionario', tl=scene(s,{sync:drawDicRoute});
@@ -4295,6 +4347,9 @@ function hubFonte(){
   tl.addLabel('a',2.0);
   rise(tl,[s+' .fim-t',s+' .fim-s'],2.1,{s:.3,d:.8});
   tl.addLabel('b',3.2);
+  tl.set(s+' .fim-qr',{autoAlpha:0},0);
+  tl.fromTo(s+' .fim-qr',{autoAlpha:0,y:30,scale:.9},{autoAlpha:1,y:0,scale:1,duration:.8,ease:'back.out(1.6)'},3.3);
+  tl.addLabel('c',4.2);
 })();
 
 /* ---------- mapa de passos ---------- */
