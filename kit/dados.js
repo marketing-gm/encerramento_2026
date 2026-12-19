@@ -283,7 +283,12 @@ window.DADOS = {
     /* na hora: sem horário, dispara quando acontece (anel interno do relógio) */
     naHora: [
       { nome: "Venda automática para o vendedor", det: "pela etiqueta: aviso + Conta Azul + boas-vindas", antes: "≈2 min", antesDet: "por venda no CA", agora: "≈2h a menos", agoraDet: "em dia de pico (55 vendas)" },
-      { nome: "Link de pagamento pelo chat", det: "Linkerido, no Slack", antes: "≈1min30", antesDet: "Guru → 2FA → Produtos → Ofertas → nova", agora: "1 frase", agoraDet: "no chat" }
+      { nome: "Link de pagamento pelo chat", det: "Linkerido, no Slack", antes: "≈1min30", antesDet: "Guru → 2FA → Produtos → Ofertas → nova", agora: "1 frase", agoraDet: "no chat" },
+      /* blogs: n8n "BLOG CPPEM" (yXUt9yCS884FUShB, a cada 20 min) e "BLOG COLEGIO" (REwX9eDL003CmSWf); "+30 min" = diretoria, 19/12/2026 */
+      { nome: "Blogs do CPPEM e do Colégio", det: "notícias escritas e publicadas com IA", antes: "+30 min", antesDet: "por dia, à mão", min: 30 },
+      /* funis (diretoria, 19/12/2026): sem tempo medido — antes eram planilhas de leads e disparo à mão */
+      { nome: "Funil de upsell e cross-sell", det: "quem comprou recebe a próxima oferta certa", antes: "planilhas", antesDet: "de leads e disparo à mão" },
+      { nome: "Funil de indicações", det: "indicação vira contato sem ninguém montar lista", antes: "planilhas", antesDet: "de leads e disparo à mão" }
     ],
     /* rodapé do slide: medidos em 18/12/2026 */
     metricas: [
@@ -296,10 +301,11 @@ window.DADOS = {
     /* desenvolvimento com IA (diretoria, 19/12/2026). Desk: 88 tickets resolvidos (IA + time) no banco do Desk, de 28/11 a 18/12/2026 */
     iaNoTime: [
       { icone: "Headset", destaque: "88", unidade: "casos resolvidos", nome: "CPPEM Desk", det: "em 3 semanas: a IA atende no WhatsApp e o time fecha" },
-      { icone: "Clock3", destaque: "100%", unidade: "feito com o Claude", nome: "Sistema de Ponto", det: "desenvolvido do zero com IA" },
+      { icone: "Layers", destaque: "100%", unidade: "feito com IA", nome: "Sistemas próprios", det: "Sistema de Ponto · Hub de Receita · Sistema de RH" },
       { icone: "Target", destaque: "CRM", unidade: "funil + follow-up", nome: "Claude no CRM", det: "organiza o funil e ajuda os vendedores nos follow-ups" },
-      { icone: "WalletCards", destaque: "Hub", unidade: "feito com IA", nome: "Hub de Receita", det: "a receita da empresa num só lugar" },
-      { icone: "ContactRound", destaque: "RH", unidade: "feito com IA", nome: "Sistema de RH", det: "a gestão de pessoas num sistema nosso" }
+      /* posts: Jarvis social_media_insights, 4 perfis do Instagram, 01/07–12/12/2026 (165 dias): 998 feed + 845 reels = 11,2/dia; stories 6.012 = 36/dia */
+      { icone: "Camera", destaque: "≈11", unidade: "posts por dia", nome: "Posts no Instagram", det: "feed e reels nos 4 perfis, fora ≈36 stories por dia" },
+      { icone: "BookOpen", destaque: "IA", unidade: "no pedagógico", nome: "Organização de Materiais", det: "organiza pastas de aulas e cronogramas e cria material de estudo" }
     ],
     /* SLIDE "2027": a lista da diretoria (18/12/2026), nesta ordem */
     proximos: ["Própria ferramenta de cobranças", "Checkout próprio", "Agentes de IA no atendimento", "CRM novo", "HUB de Marketing", "Mais praticidades pra vendedores"]

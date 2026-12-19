@@ -39,15 +39,36 @@ function ctx(){
 function destravar(){ var a=ctx(); if(a && a.state==='suspended') a.resume(); }
 ['keydown','mousedown','touchstart'].forEach(function(ev){ addEventListener(ev,destravar,{capture:true,passive:true}); });
 
-/* o: {ini: segundo do arquivo onde começa, dur: quanto toca (com fade no fim), rate: velocidade/altura} */
+/* o: {ini: segundo do arquivo onde começa, dur: quanto toca (com fade no fim), fade: duração do fade,
+      rate: velocidade/altura, fim: true = final natural (volume em curva + altura caindo + abafando)} */
 function arquivo(k,vol,quando,o){
   if(!AC||!ligado) return null; o=o||{};
   var b=BUF[k]; if(!b) return null;
-  if(typeof b==='string'){ try{ var el=new Audio(b); el.volume=Math.min(1,vol*VOL.geral); if(o.ini) el.currentTime=o.ini; el.play().catch(function(){});
-    if(o.dur) setTimeout(function(){ el.pause(); },o.dur*1000); }catch(e){} return null; }
+  var fd=o.dur?Math.min(o.fade||Math.min(.3,o.dur*.35),o.dur):0;
+  if(typeof b==='string'){ try{
+    /* fallback <audio> (file://): nunca corta seco — desce o volume até 0 e só então pausa */
+    var el=new Audio(b), v0=Math.min(1,vol*VOL.geral), r0=o.rate||1; el.volume=v0;
+    if(o.rate||o.fim){ el.preservesPitch=false; el.mozPreservesPitch=false; el.webkitPreservesPitch=false; el.playbackRate=r0; }
+    if(o.ini) el.currentTime=o.ini; el.play().catch(function(){});
+    if(o.dur) setTimeout(function(){
+      var t0=performance.now(), iv=setInterval(function(){
+        var p=Math.min(1,(performance.now()-t0)/(fd*1000));
+        el.volume=Math.max(0,v0*(o.fim?Math.pow(1-p,2.2):1-p));
+        if(o.fim) try{ el.playbackRate=r0*(1-.1*p); }catch(e){}
+        if(p>=1){ clearInterval(iv); el.pause(); }
+      },30);
+    },(o.dur-fd)*1000); }catch(e){} return null; }
   var t=Math.max(quando||0,AC.currentTime), s=AC.createBufferSource(), g=AC.createGain(); s.buffer=b; g.gain.setValueAtTime(vol,t);
-  if(o.rate) s.playbackRate.value=o.rate;
-  if(o.dur){ var fd=Math.min(.3,o.dur*.35); g.gain.setValueAtTime(vol,t+o.dur-fd); g.gain.linearRampToValueAtTime(0,t+o.dur); }
+  var r0=o.rate||1; if(o.rate) s.playbackRate.value=o.rate;
+  if(o.fim && o.dur){
+    /* final natural: volume em curva exponencial, altura cai ~10% e um passa-baixa vai fechando */
+    var lp=AC.createBiquadFilter(), tf=t+o.dur-fd; lp.type='lowpass'; lp.Q.value=.5;
+    lp.frequency.setValueAtTime(18000,t); lp.frequency.setValueAtTime(18000,tf); lp.frequency.exponentialRampToValueAtTime(1500,t+o.dur);
+    s.playbackRate.setValueAtTime(r0,tf); s.playbackRate.linearRampToValueAtTime(r0*.9,t+o.dur);
+    g.gain.setValueAtTime(vol,tf); g.gain.setTargetAtTime(0,tf,fd/4.5);
+    s.connect(lp); lp.connect(g); g.connect(MASTER); s.start(t,o.ini||0); s.stop(t+o.dur+.08); return {s:s,g:g};
+  }
+  if(o.dur){ g.gain.setValueAtTime(vol,t+o.dur-fd); g.gain.linearRampToValueAtTime(0,t+o.dur); }
   s.connect(g); g.connect(MASTER); s.start(t,o.ini||0,o.dur?o.dur+.02:undefined); return {s:s,g:g};
 }
 
@@ -202,7 +223,7 @@ var CUES={
     [10.0,silencio]                                          /* escurece: silêncio total */
   ],
   'colegio':[
-    [2.66,function(){ arquivo('grito',1*VOL.festa,0,{dur:2.4}); }]   /* só as crianças gritando de alegria (sem o plim) */
+    [2.66,function(){ arquivo('grito',1*VOL.festa,0,{dur:2.9,fade:1.3,fim:true}); }]   /* crianças gritando de alegria; final natural: volume some, tom cai e abafa (sem corte) */
   ]
 };
 function tick(){
