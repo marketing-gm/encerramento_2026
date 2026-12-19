@@ -516,7 +516,7 @@ html.motion,.motion body{overflow:hidden;height:100%}
 .fim-s{font:600 clamp(10px,1vw,15px)/1.4 var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-top:1.4em}
 .fim-col{display:flex;flex-direction:column;align-items:center}
 .motion #fechamento .fim-col{position:absolute;inset:0;justify-content:center}
-.motion .fim-crest{margin-top:-12vh}
+.motion .fim-crest{margin-top:0}
 .fim-g2g{margin-top:-14vh}
 .static .fim-g2g{margin-top:-8vh}
 .end-space{height:8vh}
@@ -1311,11 +1311,10 @@ html[data-art="ouro"] :is(#cap-tecnologia,#cap-reconhecimento) .lab-horizon{back
 .disc-alerta em{font-style:normal;color:var(--gold)}
 @media (max-width:800px),(max-aspect-ratio:1/1){ .disc-list li{font-size:clamp(14px,4vw,19px)} .disc-alerta{font-size:clamp(11px,3.3vw,15px)} }
 /* ---- Fechamento · QR da marca nova ---- */
-.fim-qr{position:absolute;right:clamp(16px,3vw,56px);bottom:clamp(16px,4vh,52px);display:flex;align-items:center;gap:clamp(12px,1.2vw,22px);padding:clamp(10px,1vw,16px);border-radius:10px;background:#F5EEDF;color:#120c04;box-shadow:0 18px 50px rgba(0,0,0,.45);z-index:3}
+.fim-qr{position:relative;margin-top:clamp(28px,6vh,72px);display:flex;align-items:center;gap:clamp(12px,1.2vw,22px);padding:clamp(10px,1vw,16px);border-radius:10px;background:#F5EEDF;color:#120c04;box-shadow:0 18px 50px rgba(0,0,0,.45);z-index:3}
 .fim-qr img{display:block;width:clamp(96px,9vw,170px);height:auto}
 .fim-qr p{margin:0;padding-right:clamp(4px,.6vw,10px);text-align:left;font:600 clamp(9px,.78vw,13px)/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#6b4a0e}
 .fim-qr p b{display:block;margin-top:.35em;font:500 clamp(16px,1.45vw,26px)/1.1 var(--serif);letter-spacing:0;text-transform:none;color:#120c04}
-@media (max-width:800px),(max-aspect-ratio:1/1){ .fim-qr{left:50%;right:auto;transform:translateX(-50%)} }
 /* ---- V · Reconhecimento (modelo) ---- */
 /* ---- IV · avanço tecnológico (DADOS.tech2026) ---- */
 :is(#tech-auto,#tech-hub,#tecnologia,#tech-2027) .layer{gap:clamp(12px,2.6vh,30px)}
@@ -1504,7 +1503,7 @@ html[data-art="ouro"] :is(#cap-tecnologia,#cap-reconhecimento) .lab-horizon{back
 }
 /* ---- fechamento: logo oficial completa ---- */
 .fim-logo{display:block;width:min(62vw,1100px);height:auto;filter:drop-shadow(0 24px 70px rgba(229,160,0,.2))}
-.motion #fechamento .fim-crest{margin-top:-6vh}
+.motion #fechamento .fim-crest{margin-top:0}
 #fechamento .fim-g2g{margin-top:-6vh}
 @media (max-width:800px),(max-aspect-ratio:1/1){.fim-logo{width:88vw}#fechamento .fim-g2g{margin-top:0}}
 </style>
@@ -2062,63 +2061,14 @@ html[data-art="ouro"] :is(#cap-tecnologia,#cap-reconhecimento) .lab-horizon{back
   </div>
 </section>
 
-<section class="scene pin" id="reconhecimento">
-  <div class="frame">
-    <div class="layer">
-      <p class="eyebrow">Reconhecimento</p>
-      <h2 class="h2">Obrigado por <em>fazer acontecer</em></h2>
-      <!-- Os reconhecidos vêm de DADOS.reconhecidos (kit/dados.js): nome, foto, valores e texto.
-           Os cards abaixo são só o modelo de reserva, usado se a lista estiver vazia.
-           ============ PREENCHER AQUI (modelo pronto) ============
-           Um <article class="rc-card"> por pessoa. Para cada uma:
-           1. troque "Nome da pessoa", "Setor" e o motivo do reconhecimento;
-           2. foto (opcional): salve em kit/reconhecimento/ (quadrada, ~600px, .webp ou .jpg),
-              descomente o <img> dentro de .rc-foto e apague o <span class="rc-ph">;
-           3. tire a classe "is-vazio" do card (ela só deixa o card tracejado de rascunho).
-           São 4 pessoas (4 lado a lado; 2×2 em tela estreita). Pode apagar ou duplicar cards: a grade se ajusta (até ~8 cabem bem numa tela).
-           Precisa de mais de 8? Duplique esta <section> inteira com outro id
-           (ex.: id="reconhecimento-2") e copie o bloco "reconhecimento" no script. -->
-      <div class="rc-grid" id="rc-grid">
-        <article class="rc-card is-vazio">
-          <div class="rc-foto"><span class="rc-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"></path><circle cx="10" cy="8" r="5"></circle><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"></path></svg></span><!-- <img src="kit/reconhecimento/nome-sobrenome.webp" alt="Nome Sobrenome"> --></div>
-          <h3 class="rc-nome">Nome da pessoa</h3>
-          <p class="rc-area">Setor</p>
-          <p class="rc-motivo">Por que estamos reconhecendo</p>
-        </article>
-        <article class="rc-card is-vazio">
-          <div class="rc-foto"><span class="rc-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"></path><circle cx="10" cy="8" r="5"></circle><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"></path></svg></span><!-- <img src="kit/reconhecimento/nome-sobrenome.webp" alt="Nome Sobrenome"> --></div>
-          <h3 class="rc-nome">Nome da pessoa</h3>
-          <p class="rc-area">Setor</p>
-          <p class="rc-motivo">Por que estamos reconhecendo</p>
-        </article>
-        <article class="rc-card is-vazio">
-          <div class="rc-foto"><span class="rc-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"></path><circle cx="10" cy="8" r="5"></circle><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"></path></svg></span><!-- <img src="kit/reconhecimento/nome-sobrenome.webp" alt="Nome Sobrenome"> --></div>
-          <h3 class="rc-nome">Nome da pessoa</h3>
-          <p class="rc-area">Setor</p>
-          <p class="rc-motivo">Por que estamos reconhecendo</p>
-        </article>
-        <article class="rc-card is-vazio">
-          <div class="rc-foto"><span class="rc-ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 21a8 8 0 0 0-16 0"></path><circle cx="10" cy="8" r="5"></circle><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"></path></svg></span><!-- <img src="kit/reconhecimento/nome-sobrenome.webp" alt="Nome Sobrenome"> --></div>
-          <h3 class="rc-nome">Nome da pessoa</h3>
-          <p class="rc-area">Setor</p>
-          <p class="rc-motivo">Por que estamos reconhecendo</p>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= FECHAMENTO ================= -->
 <section class="scene pin" id="fechamento" data-chapter="Fechamento">
   <div class="frame">
     <div class="crest-glow"></div>
     <div class="fim-col">
       <div class="fim-crest"><img class="fim-logo" src="kit/marcas/logo-oficial-gm.svg" alt="Grupo Mota · educação, tecnologia, inovação"></div>
-      <p class="g2g fim-g2g" data-g2g></p>
-      <p class="fim-t">Obrigado, equipe.</p>
-      <p class="fim-s" id="fim-s">2027: de bom a excelente</p>
+      <div class="fim-qr"><img src="kit/marcas/qr-grupo-motaa.svg" alt="QR code do Instagram @grupo.motaa"><p>Siga a marca nova<b>@grupo.motaa</b></p></div>
     </div>
-    <div class="fim-qr"><img src="kit/marcas/qr-grupo-motaa.svg" alt="QR code do Instagram @grupo.motaa"><p>Siga a marca nova<b>@grupo.motaa</b></p></div>
   </div>
 </section>
 </main>
@@ -2250,7 +2200,6 @@ var SVG_X='<svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor"
 ---------------------------------------------------------------- */
 $$('[data-ano]').forEach(function(e){ e.textContent=ANO; });
 $('[data-fat-eyebrow] > span:last-child').textContent='Faturamento '+ANO;
-$('#fim-s').textContent=(ANO+1)+': de bom a excelente';
 $$('[data-g2g]').forEach(function(e){ e.innerHTML=g2gHTML(); });
 $$('[data-crest]').forEach(function(img){ img.src=CREST; if(!/^data:image\/svg/.test(CREST)) cleanCrest(img); });
 
@@ -2319,11 +2268,7 @@ function recFoto(r, cls){
 }
 function recVals(r, cls){ return '<ul class="'+cls+'">'+(r.valores||[]).map(function(v){ return '<li>'+esc(v)+'</li>'; }).join('')+'</ul>'; }
 (function(){
-  var grid=$('#rc-grid'); if(!grid || !RECS.length) return;
-  grid.classList.add('real');
-  grid.innerHTML=RECS.map(function(r){
-    return '<article class="rc-card"><div class="rc-foto">'+recFoto(r,'')+'</div><h3 class="rc-nome">'+esc(r.nome)+'</h3>'+recVals(r,'rc-vals')+'</article>';
-  }).join('');
+  if(!RECS.length) return;
   var html=RECS.map(function(r,i){
     var tx=(r.texto||[]).map(function(p,j,a){ return '<p'+(j===0?' class="lead"':(j===a.length-1&&a.length>2?' class="fecho"':''))+'>'+esc(p)+'</p>'; }).join('');
     return '<section class="scene pin rp" id="rec-'+(i+1)+'"><div class="frame"><div class="layer"><div class="rp-wrap">'+
@@ -2331,9 +2276,8 @@ function recVals(r, cls){ return '<ul class="'+cls+'">'+(r.valores||[]).map(func
       '<div class="rp-body"><p class="eyebrow">Reconhecimento · '+(i+1)+' de '+RECS.length+'</p><h2 class="rp-nome">'+esc(r.nome)+'</h2>'+
       recVals(r,'rp-vals')+'<div class="rp-txt">'+tx+'</div></div></div></div></div></section>';
   }).join('');
-  $('#reconhecimento').insertAdjacentHTML('beforebegin',html);
+  $('#fechamento').insertAdjacentHTML('beforebegin',html);
 })();
-(function(){ var n=$$('#rc-grid .rc-card').length; $('#rc-grid').style.setProperty('--cols',n<=5?Math.max(1,n):(n<=6?3:4)); $('#rc-grid').classList.toggle('is-4',n===4); })();
 
 /* visão: setores de cada BU (só nomes), em órbita em volta da BU que está no palco */
 var SETORES_BU={
@@ -3711,7 +3655,8 @@ R.classList.remove('js-wait');
     tl.to(b,{x:0,y:0,scale:1,autoAlpha:1,filter:'blur(0px)',duration:1.0,ease:'power3.inOut'},12.6+(i===iU?0:.1+i*.05));
   });
   rise(tl,s+' .v-uni-title',12.85,{d:.6,y:22,b:6});
-  var T6=14.4, D6=5.2, p6={u:0};
+  tl.addLabel('lado-a-lado',13.95);   /* passo próprio: as 3 marcas paradas lado a lado */
+  var T6=14.15, D6=5.2, p6={u:0};
   tl.fromTo(p6,{u:0},{u:1,duration:D6,ease:'none',immediateRender:false,onUpdate:function(){ estado6(p6.u); if(VP()) VP().une(p6.u); }},T6);
   fall(tl,names,T6+.1,{d:.5,y:10});
   fall(tl,s+' .v-uni-title',T6+D6*.38,{d:.5,y:-16});
@@ -4326,30 +4271,13 @@ function hubFonte(){
   });
 })();
 
-/* V · reconhecimento (fecho, depois da última pessoa): o quadro com todos, os cards entram um a um */
-(function(){
-  var s='#reconhecimento', tl=scene(s,{ poeiraEntrada:function(){ var e=$(s+' .h2'); return e?{el:e}:null; }, poeiraSaida:function(){ return $$(s+' .rc-card'); } });
-  rise(tl,[$(s+' .eyebrow'),$(s+' .h2')],0,{s:.13,d:.6});
-  var cards=$$(s+' .rc-card');
-  var st=cards.length<=4?.26:.12;
-  tl.fromTo(cards,{autoAlpha:0,y:46,scale:.9,filter:'blur(8px)'},{autoAlpha:1,y:0,scale:1,filter:'blur(0px)',duration:.8,stagger:st,ease:'back.out(1.3)'},.5);
-  tl.fromTo($$(s+' .rc-foto'),{scale:.7,boxShadow:'0 0 0 0px rgba(229,160,0,0), 0 10px 30px rgba(0,0,0,.5)'},{scale:1,boxShadow:'0 0 0 6px rgba(229,160,0,.1), 0 10px 30px rgba(0,0,0,.5)',duration:.7,stagger:st,ease:'back.out(1.6)'},.72);
-  rise(tl,$$(s+' .rc-vals li'),.9,{s:.06,d:.4,y:8,b:2});
-  tl.addLabel('a',.5+cards.length*st+1.1);
-})();
-
 /* fechamento */
 (function(){
   var s='#fechamento', tl=scene(s);
   tl.fromTo(s+' .crest-glow',{autoAlpha:0,scale:.4},{autoAlpha:1,scale:1.2,duration:1.4},0);
   tl.fromTo(s+' .fim-crest',{autoAlpha:0,scale:.86,y:40,filter:'blur(20px) brightness(2)'},{autoAlpha:1,scale:1,y:0,filter:'blur(0px) brightness(1)',duration:1.2,ease:'power3.out'},0);
-  rise(tl,$$(s+' .fim-g2g .gw'),.8,{s:.22,y:30,b:12,d:.8});
+  tl.fromTo(s+' .fim-qr',{autoAlpha:0,y:30,scale:.94},{autoAlpha:1,y:0,scale:1,duration:.8,ease:'back.out(1.6)'},1.1);
   tl.addLabel('a',2.0);
-  rise(tl,[s+' .fim-t',s+' .fim-s'],2.1,{s:.3,d:.8});
-  tl.addLabel('b',3.2);
-  tl.set(s+' .fim-qr',{autoAlpha:0},0);
-  tl.fromTo(s+' .fim-qr',{autoAlpha:0,y:30,scale:.9},{autoAlpha:1,y:0,scale:1,duration:.8,ease:'back.out(1.6)'},3.3);
-  tl.addLabel('c',4.2);
 })();
 
 /* ---------- mapa de passos ---------- */
