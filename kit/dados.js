@@ -282,27 +282,24 @@ window.DADOS = {
     ],
     /* na hora: sem horário, dispara quando acontece (anel interno do relógio) */
     naHora: [
-      { nome: "Venda aprovada", det: "aviso + Conta Azul + boas-vindas", antes: "≈2 min", antesDet: "por venda no CA", agora: "≈2h a menos", agoraDet: "em dia de pico (55 vendas)" },
-      { nome: "Link de pagamento pelo chat", det: "Linkerido, no Slack", antes: "≈1min30", antesDet: "Guru → 2FA → Produtos → Ofertas → nova", agora: "1 frase", agoraDet: "no chat" },
-      { nome: "Lead do site → CRM", det: null, antes: null, agora: "na hora" },
-      { nome: "Carrinho abandonado → recuperação", det: null, antes: null, agora: "na hora" }
+      { nome: "Venda automática para o vendedor", det: "pela etiqueta: aviso + Conta Azul + boas-vindas", antes: "≈2 min", antesDet: "por venda no CA", agora: "≈2h a menos", agoraDet: "em dia de pico (55 vendas)" },
+      { nome: "Link de pagamento pelo chat", det: "Linkerido, no Slack", antes: "≈1min30", antesDet: "Guru → 2FA → Produtos → Ofertas → nova", agora: "1 frase", agoraDet: "no chat" }
     ],
     /* rodapé do slide: medidos em 18/12/2026 */
     metricas: [
-      { v: 31,  t: "automações em 6 setores" },
-      { v: 311, t: "leads do site → CRM em 30 dias" },
-      { v: 255, t: "vendas avisadas em 30 dias" },
-      { v: 79,  t: "vendas lançadas no Conta Azul desde 04/12" }
+      { v: 31,  t: "automações em 6 setores" }
     ],
     /* SLIDE "Tudo conversa com tudo": fontes que alimentam o Jarvis */
     integracoes: ["Conta Azul", "BTG Pactual", "Guru", "Meta Ads", "Instagram", "Google Ads", "Pixel X", "Central telefônica (ONVOX)", "Notion", "Slack", "WhatsApp"],
     paineis: ["Financeiro", "Marketing", "Comercial", "RH", "OKRs"],
     /* SLIDE "A IA no time" (as IAs usadas ficam em DADOS.ia) */
+    /* desenvolvimento com IA (diretoria, 19/12/2026). Desk: 88 tickets resolvidos (IA + time) no banco do Desk, de 28/11 a 18/12/2026 */
     iaNoTime: [
-      { icone: "Headset", destaque: "~51", unidade: "respostas de IA por dia", nome: "Atendimento do CPPEM Desk", det: "a IA responde alunos no WhatsApp" },
-      { icone: "WalletCards", destaque: "segundos", unidade: "para gerar um link de pagamento", nome: "Linkerido", det: "bot no Slack que cria links na Guru para os vendedores" },
-      { icone: "MessagesSquare", destaque: "3 marcas", unidade: "CPPEM · Colégio · Unicive", nome: "Agentes de IA nos grupos", det: "postam nos grupos de WhatsApp de cada marca" },
-      { icone: "ChartNoAxesCombined", destaque: "Meta + Google", unidade: "Ads", nome: "Analistas de IA", det: "leem as campanhas de Meta Ads e Google Ads" }
+      { icone: "Headset", destaque: "88", unidade: "casos resolvidos", nome: "CPPEM Desk", det: "em 3 semanas: a IA atende no WhatsApp e o time fecha" },
+      { icone: "Clock3", destaque: "100%", unidade: "feito com o Claude", nome: "Sistema de Ponto", det: "desenvolvido do zero com IA" },
+      { icone: "Target", destaque: "CRM", unidade: "funil + follow-up", nome: "Claude no CRM", det: "organiza o funil e ajuda os vendedores nos follow-ups" },
+      { icone: "WalletCards", destaque: "Hub", unidade: "feito com IA", nome: "Hub de Receita", det: "a receita da empresa num só lugar" },
+      { icone: "ContactRound", destaque: "RH", unidade: "feito com IA", nome: "Sistema de RH", det: "a gestão de pessoas num sistema nosso" }
     ],
     /* SLIDE "2027": a lista da diretoria (18/12/2026), nesta ordem */
     proximos: ["Própria ferramenta de cobranças", "Checkout próprio", "Agentes de IA no atendimento", "CRM novo", "HUB de Marketing", "Mais praticidades pra vendedores"]
