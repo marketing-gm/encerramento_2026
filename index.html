@@ -4040,7 +4040,7 @@ R.classList.remove('js-wait');
     gsap.set('#fat-n',{x:(Math.random()-.5)*amp,y:(Math.random()-.5)*amp*.6});
   }
   tl.set(slot,{p:0},0); tl.call(showSlot,null,0);
-  var DS=5.2, TF=T0+DS;
+  var DS=8, TF=T0+DS;
   tl.fromTo(slot,{p:0},{p:1,duration:DS,ease:'power1.out',onUpdate:showSlot},T0);          /* casas baixas voam; as do milhão chegam devagar */
   tl.fromTo('#fat-n',{scale:.82,transformOrigin:'0% 70%'},{scale:1.08,duration:DS,ease:'power2.in'},T0);           /* aproximação */
   tl.fromTo(s+' .fat-total',{filter:'brightness(1)'},{filter:'brightness(1.25)',duration:DS,ease:'power2.in'},T0);
